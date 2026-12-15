@@ -53,6 +53,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={active ? "page" : undefined}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
                   active
                     ? "bg-white text-teal-800 shadow-sm ring-1 ring-slate-200"
@@ -71,7 +72,7 @@ export function Navbar() {
             href="/contact"
             className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-teal-800"
           >
-            Request Lab Consultation
+            Talk to our team
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
@@ -99,6 +100,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
+                  aria-current={active ? "page" : undefined}
                   className={`rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${
                     active
                       ? "bg-teal-50 text-teal-800 border border-teal-200"
@@ -114,7 +116,7 @@ export function Navbar() {
               onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 py-3 text-sm font-semibold text-white"
             >
-              Request Lab Consultation
+              Talk to our team
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </nav>

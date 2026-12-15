@@ -16,6 +16,14 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Contact form email delivery
+
+The contact form sends inquiries to `info@alphagenomic.site` using Resend when
+`RESEND_API_KEY` is configured. Set `CONTACT_FROM_EMAIL` to a sender address
+verified with Resend; `CONTACT_TO_EMAIL` can override the default recipient.
+Without an API key, the form prepares an email draft for the visitor to send
+from their email app.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

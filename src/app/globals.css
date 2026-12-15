@@ -25,10 +25,16 @@ html {
 }
 
 body {
-  background-color: #f8fafc;
+  background-color: var(--bg-lab-white);
   color: #0f172a;
   font-family: var(--font-sans);
   overflow-x: hidden;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 3px;
 }
 
 /* Clean Clinical Laboratory Card Surfaces */
@@ -79,4 +85,19 @@ body {
 
 .animate-gentle-drift {
   animation: gentleDrift 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

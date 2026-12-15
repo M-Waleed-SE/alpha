@@ -31,7 +31,7 @@ const QUICK_LINKS = [
   { label: "Institute Overview", href: "/" },
   { label: "Alpha Nanogen Lab & Board", href: "/about" },
   { label: "Full Services Catalog", href: "/services" },
-  { label: "Contact & Send Query", href: "/contact" },
+  { label: "Contact our team", href: "/contact" },
 ];
 
 export function Footer() {

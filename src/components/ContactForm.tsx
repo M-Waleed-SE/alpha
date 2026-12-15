@@ -1,174 +1,90 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import {
-  AlertCircle,
-  CheckCircle2,
-  FileUp,
-  Mail,
-  Paperclip,
-  Send,
-  X,
-} from "lucide-react";
+import React, { useState } from "react";
+import { AlertCircle, ArrowRight, CheckCircle2, Mail } from "lucide-react";
 
 const TARGET_EMAIL = "info@alphagenomic.site";
-
-const INQUIRY_CATEGORIES = [
-  "Lab Testing/Assay",
-  "Nanotech Collaboration",
-  "Manuscript Editing Quote",
-  "General Inquiry",
-] as const;
-
-type InquiryCategory = (typeof INQUIRY_CATEGORIES)[number];
-
-function mapQueryToCategory(param: string | null): InquiryCategory {
-  if (!param) return "Lab Testing/Assay";
-  const lower = param.toLowerCase();
-  if (lower.includes("manuscript") || lower.includes("editing")) {
-    return "Manuscript Editing Quote";
-  }
-  if (lower.includes("nano") || lower.includes("chem")) {
-    return "Nanotech Collaboration";
-  }
-  if (lower.includes("general")) {
-    return "General Inquiry";
-  }
-  return "Lab Testing/Assay";
-}
 
 interface FormErrors {
   name?: string;
   email?: string;
-  organization?: string;
-  details?: string;
+  message?: string;
 }
 
-interface SubmissionState {
-  ticketId: string;
-  mode: "email-dispatched" | "mailto-fallback";
-  mailtoHref: string;
-}
+type DeliveryMode = "email-dispatched" | "mailto-fallback";
 
 export function ContactForm() {
-  const searchParams = useSearchParams();
-  const queryCategory = searchParams.get("category");
-  const queryService = searchParams.get("service") ?? "";
-
-  const [category, setCategory] = useState<InquiryCategory>(() =>
-    mapQueryToCategory(queryCategory)
-  );
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [organization, setOrganization] = useState("");
-  const [assayCode, setAssayCode] = useState(queryService);
-  const [details, setDetails] = useState("");
-  const [attachedFile, setAttachedFile] = useState<{
-    name: string;
-    sizeLabel: string;
-  } | null>(null);
+  const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState<SubmissionState | null>(null);
+  const [submitted, setSubmitted] = useState<DeliveryMode | null>(null);
 
-  const mailtoHref = useMemo(() => {
-    const subject = encodeURIComponent(
-      `[AlphaGenomic Query] ${category}${assayCode ? ` (${assayCode})` : ""} — ${name || "Research Inquiry"}`
-    );
-    const body = encodeURIComponent(
-      [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Organization: ${organization}`,
-        `Category: ${category}`,
-        `Assay / Journal: ${assayCode || "N/A"}`,
-        `Attachment: ${attachedFile ? attachedFile.name : "None (attach manually if sending via email client)"}`,
-        "",
-        "Query Details:",
-        details,
-      ].join("\n")
-    );
-    return `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
-  }, [assayCode, attachedFile, category, details, email, name, organization]);
+  const mailtoHref = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(
+    `Message from ${name.trim() || "website visitor"}`
+  )}&body=${encodeURIComponent(
+    [
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      `Phone: ${phone.trim() || "Not provided"}`,
+      "",
+      "Message:",
+      message.trim(),
+    ].join("\n")
+  )}`;
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
     if (name.trim().length < 2) {
-      next.name = "Please enter your full name (at least 2 characters).";
+      next.name = "Please enter your name.";
     }
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email.trim())) {
-      next.email = "Please enter a valid institutional or work email address.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      next.email = "Please enter a valid email address.";
     }
-    if (organization.trim().length < 2) {
-      next.organization = "Please specify your institute, university, or company.";
-    }
-    if (details.trim().length < 20) {
-      next.details =
-        "Please provide at least 20 characters describing sample count, target markers, or manuscript scope.";
+    if (message.trim().length < 10) {
+      next.message = "Please add a little more detail to your message.";
     }
     return next;
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const kb = file.size / 1024;
-    const sizeLabel =
-      kb >= 1024 ? `${(kb / 1024).toFixed(2)} MB` : `${Math.max(1, Math.round(kb))} KB`;
-    setAttachedFile({ name: file.name, sizeLabel });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setSubmitError(null);
     const validationErrors = validate();
     setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) {
-      return;
-    }
+    if (Object.keys(validationErrors).length > 0) return;
 
     setIsSubmitting(true);
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          organization,
-          category,
-          assayCode,
-          details,
-          attachmentName: attachedFile?.name,
-        }),
+        body: JSON.stringify({ name, email, phone, message }),
       });
 
       const data = (await response.json()) as {
         ok?: boolean;
-        ticketId?: string;
-        mode?: "email-dispatched" | "mailto-fallback";
+        mode?: DeliveryMode;
         error?: string;
       };
 
       if (!response.ok || !data.ok) {
-        setSubmitError(data.error || "Unable to submit query. Please try again.");
+        setSubmitError(
+          data.error || "Your message could not be sent. Please try again."
+        );
         return;
       }
 
-      setSubmitted({
-        ticketId: data.ticketId || `AG-REQ-${Math.floor(100000 + Math.random() * 900000)}`,
-        mode: data.mode || "mailto-fallback",
-        mailtoHref,
-      });
+      setSubmitted(
+        data.mode === "email-dispatched" ? "email-dispatched" : "mailto-fallback"
+      );
     } catch {
-      setSubmitted({
-        ticketId: `AG-REQ-${Math.floor(100000 + Math.random() * 900000)}`,
-        mode: "mailto-fallback",
-        mailtoHref,
-      });
+      setSubmitError(
+        "We couldn't reach the contact service. You can email us directly instead."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -178,115 +94,53 @@ export function ContactForm() {
     setSubmitted(null);
     setName("");
     setEmail("");
-    setOrganization("");
-    setAssayCode("");
-    setDetails("");
-    setAttachedFile(null);
+    setPhone("");
+    setMessage("");
     setErrors({});
     setSubmitError(null);
   };
 
   if (submitted) {
+    const emailSent = submitted === "email-dispatched";
+
     return (
-      <div className="lab-card rounded-2xl p-8 sm:p-10 space-y-6">
-        <div className="flex items-center gap-3">
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700">
+      <section aria-live="polite" className="lab-card rounded-2xl p-7 sm:p-9">
+        <div className="flex items-start gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700">
             <CheckCircle2 className="h-6 w-6" />
           </span>
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
-              {submitted.mode === "email-dispatched"
-                ? "Email Dispatched"
-                : "Inquiry Prepared & Logged"}
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">
+              {emailSent ? "Message sent" : "Email draft ready"}
             </p>
-            <h2 className="text-2xl font-bold text-slate-900">
-              Laboratory Consultation Request Ready
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
+              {emailSent ? "Thanks for getting in touch." : "One last step."}
             </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              {emailSent
+                ? `Your message has been delivered to ${TARGET_EMAIL}.`
+                : "Your email app will open with your message ready. Please press Send there to complete your inquiry."}
+            </p>
           </div>
         </div>
-
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-            <span className="font-mono text-xs text-slate-500">Reference ID</span>
-            <span className="font-mono text-sm font-bold text-teal-800">
-              {submitted.ticketId}
-            </span>
-          </div>
-          <div className="grid gap-3 text-sm sm:grid-cols-2">
-            <div>
-              <span className="block font-mono text-[10px] uppercase text-slate-500">
-                Service Category
-              </span>
-              <span className="text-slate-900 font-medium">{category}</span>
-            </div>
-            <div>
-              <span className="block font-mono text-[10px] uppercase text-slate-500">
-                Target Lab Address
-              </span>
-              <span className="font-mono font-semibold text-teal-800">
-                {TARGET_EMAIL}
-              </span>
-            </div>
-            <div>
-              <span className="block font-mono text-[10px] uppercase text-slate-500">
-                Investigator
-              </span>
-              <span className="text-slate-800">
-                {name} ({organization})
-              </span>
-            </div>
-            <div>
-              <span className="block font-mono text-[10px] uppercase text-slate-500">
-                Attachment
-              </span>
-              <span className="text-slate-800">
-                {attachedFile ? attachedFile.name : "No file attached"}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <p className="text-sm leading-relaxed text-slate-600">
-          {submitted.mode === "email-dispatched" ? (
-            <>
-              Thank you, <strong className="text-slate-900">{name}</strong>. Your
-              query has been sent to{" "}
-              <span className="font-mono font-semibold text-teal-800">
-                {TARGET_EMAIL}
-              </span>
-              . Our Islamabad laboratory team will respond to{" "}
-              <span className="font-mono text-slate-800">{email}</span>.
-            </>
-          ) : (
-            <>
-              Thank you, <strong className="text-slate-900">{name}</strong>. Click
-              below to send this formatted query directly from your email client
-              to{" "}
-              <span className="font-mono font-semibold text-teal-800">
-                {TARGET_EMAIL}
-              </span>
-              .
-            </>
-          )}
-        </p>
-
-        <div className="flex flex-wrap gap-3">
+        {!emailSent && (
           <a
-            href={submitted.mailtoHref}
-            className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 transition-colors"
+            href={mailtoHref}
+            className="mt-7 inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
           >
             <Mail className="h-4 w-4" />
-            Send Email to {TARGET_EMAIL}
+            Open email draft
+            <ArrowRight className="h-4 w-4" />
           </a>
-          <button
-            type="button"
-            onClick={resetForm}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
-          >
-            Submit Another Query
-          </button>
-        </div>
-      </div>
+        )}
+        <button
+          type="button"
+          onClick={resetForm}
+          className="mt-4 block text-sm font-semibold text-teal-800 transition-colors hover:text-teal-950"
+        >
+          Send another message
+        </button>
+      </section>
     );
   }
 
@@ -294,75 +148,52 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="lab-card rounded-2xl p-6 sm:p-8 space-y-6"
+      className="lab-card rounded-2xl p-6 sm:p-8"
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">
-            Direct Lab Query Form
-          </p>
-          <h2 className="mt-1.5 text-2xl font-bold text-slate-900">
-            Send Your Assay, Nanotech or Manuscript Inquiry
-          </h2>
-        </div>
-        <span className="rounded-lg border border-teal-200 bg-teal-50 px-3 py-1 font-mono text-xs font-medium text-teal-800">
-          To: {TARGET_EMAIL}
-        </span>
+      <div className="mb-7">
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">
+          Send us a message
+        </p>
+        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+          How can we help?
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          Fill in the form and we&apos;ll get back to you by email.
+        </p>
       </div>
 
-      {/* Service Category Selector */}
-      <div>
-        <label className="block font-mono text-xs font-semibold uppercase tracking-wider text-slate-600">
-          Service Category Selector
-        </label>
-        <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
-          {INQUIRY_CATEGORIES.map((item) => {
-            const active = category === item;
-            return (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setCategory(item)}
-                className={`flex items-center justify-between rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all ${
-                  active
-                    ? "border-teal-700 bg-teal-50 text-teal-900"
-                    : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white"
-                }`}
-              >
-                <span>{item}</span>
-                <span
-                  className={`h-2.5 w-2.5 rounded-full ${
-                    active ? "bg-teal-700" : "bg-slate-300"
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Contact Fields */}
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label
             htmlFor="contact-name"
-            className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
+            className="block text-sm font-semibold text-slate-800"
           >
-            Full Name *
+            Your name
           </label>
           <input
             id="contact-name"
+            name="name"
             type="text"
+            autoComplete="name"
+            maxLength={120}
+            required
             value={name}
-            onChange={(e) => {
-              setName(e.target.value);
-              if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? "contact-name-error" : undefined}
+            onChange={(event) => {
+              setName(event.target.value);
+              if (errors.name) {
+                setErrors((previous) => ({ ...previous, name: undefined }));
+              }
             }}
-            placeholder="Dr. Ayesha Khan"
-            className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none"
+            placeholder="Jane Smith"
+            className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-teal-700 focus:ring-4 focus:ring-teal-700/10"
           />
           {errors.name && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600">
+            <p
+              id="contact-name-error"
+              className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-700"
+            >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" />
               {errors.name}
             </p>
@@ -372,168 +203,129 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-email"
-            className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
+            className="block text-sm font-semibold text-slate-800"
           >
-            Institutional / Work Email *
+            Email address
           </label>
           <input
             id="contact-email"
+            name="email"
             type="email"
+            autoComplete="email"
+            maxLength={254}
+            required
             value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "contact-email-error" : undefined}
+            onChange={(event) => {
+              setEmail(event.target.value);
+              if (errors.email) {
+                setErrors((previous) => ({ ...previous, email: undefined }));
+              }
             }}
-            placeholder="a.khan@university.edu.pk"
-            className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none"
+            placeholder="you@gmail.com"
+            className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-teal-700 focus:ring-4 focus:ring-teal-700/10"
           />
           {errors.email && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600">
+            <p
+              id="contact-email-error"
+              className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-700"
+            >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" />
               {errors.email}
             </p>
           )}
         </div>
 
-        <div>
+        <div className="sm:col-span-2">
           <label
-            htmlFor="contact-org"
-            className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
+            htmlFor="contact-phone"
+            className="block text-sm font-semibold text-slate-800"
           >
-            Organization / University / Lab *
+            Phone number{" "}
+            <span className="font-normal text-slate-500">(optional)</span>
           </label>
           <input
-            id="contact-org"
-            type="text"
-            value={organization}
-            onChange={(e) => {
-              setOrganization(e.target.value);
-              if (errors.organization)
-                setErrors((prev) => ({ ...prev, organization: undefined }));
+            id="contact-phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            maxLength={40}
+            value={phone}
+            onChange={(event) => setPhone(event.target.value)}
+            placeholder="+1 555 010 1234"
+            className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-teal-700 focus:ring-4 focus:ring-teal-700/10"
+          />
+        </div>
+
+        <div className="sm:col-span-2">
+          <label
+            htmlFor="contact-message"
+            className="block text-sm font-semibold text-slate-800"
+          >
+            Your message
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows={5}
+            maxLength={5000}
+            required
+            value={message}
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={
+              errors.message ? "contact-message-error" : undefined
+            }
+            onChange={(event) => {
+              setMessage(event.target.value);
+              if (errors.message) {
+                setErrors((previous) => ({
+                  ...previous,
+                  message: undefined,
+                }));
+              }
             }}
-            placeholder="National Center for Cancer & Chemistry"
-            className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none"
+            placeholder="Tell us what you're working on or what you'd like to know..."
+            className="mt-2 w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-teal-700 focus:ring-4 focus:ring-teal-700/10"
           />
-          {errors.organization && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600">
+          {errors.message && (
+            <p
+              id="contact-message-error"
+              className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-700"
+            >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-              {errors.organization}
+              {errors.message}
             </p>
-          )}
-        </div>
-
-        <div>
-          <label
-            htmlFor="contact-assay"
-            className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
-          >
-            Assay Code or Target Journal (Optional)
-          </label>
-          <input
-            id="contact-assay"
-            type="text"
-            value={assayCode}
-            onChange={(e) => setAssayCode(e.target.value)}
-            placeholder="e.g. AG-FCM-201 or ACS Nano"
-            className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-mono text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none"
-          />
-        </div>
-      </div>
-
-      {/* Project Scope */}
-      <div>
-        <label
-          htmlFor="contact-details"
-          className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
-        >
-          Experimental Scope, Sample Matrix or Manuscript Summary *
-        </label>
-        <textarea
-          id="contact-details"
-          rows={5}
-          value={details}
-          onChange={(e) => {
-            setDetails(e.target.value);
-            if (errors.details) setErrors((prev) => ({ ...prev, details: undefined }));
-          }}
-          placeholder="Describe sample volume, chemical compounds, flow cytometry markers, nanoparticle specs, or manuscript word count and target journal..."
-          className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none"
-        />
-        {errors.details && (
-          <p className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-600">
-            <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-            {errors.details}
-          </p>
-        )}
-      </div>
-
-      {/* File Attachment UI */}
-      <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
-          Protocol, Data Sheet, or Manuscript Attachment (Optional)
-        </label>
-        <div className="mt-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 transition-colors hover:border-teal-600">
-          {attachedFile ? (
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
-                  <Paperclip className="h-4 w-4" />
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-slate-900">
-                    {attachedFile.name}
-                  </p>
-                  <p className="font-mono text-[11px] text-slate-500">
-                    {attachedFile.sizeLabel} · Attached to inquiry summary
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setAttachedFile(null)}
-                aria-label="Remove attached file"
-                className="rounded-lg border border-slate-300 bg-white p-1.5 text-slate-500 hover:border-rose-400 hover:text-rose-600"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-          ) : (
-            <label className="flex cursor-pointer flex-col items-center justify-center text-center">
-              <FileUp className="h-7 w-7 text-teal-700" />
-              <span className="mt-2 text-sm font-medium text-slate-800">
-                Attach Manuscript Draft, SOP, or FCS Metadata
-              </span>
-              <span className="mt-1 font-mono text-[11px] text-slate-500">
-                Supports .PDF, .DOCX, .TEX, .CSV, .XLSX, .FCS
-              </span>
-              <input
-                type="file"
-                accept=".pdf,.doc,.docx,.tex,.csv,.xlsx,.fcs,.zip"
-                onChange={handleFileChange}
-                className="sr-only"
-              />
-            </label>
           )}
         </div>
       </div>
 
       {submitError && (
-        <p className="flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">
-          <AlertCircle className="h-4 w-4 shrink-0" />
-          {submitError}
+        <p
+          role="alert"
+          className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+        >
+          {submitError}{" "}
+          <a
+            href={mailtoHref}
+            className="font-semibold underline underline-offset-2"
+          >
+            Email us directly.
+          </a>
         </p>
       )}
 
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-teal-800 disabled:opacity-60"
-        >
-          {isSubmitting ? "Submitting Query..." : `Send Query to ${TARGET_EMAIL}`}
-          <Send className="h-4 w-4" />
-        </button>
-      </div>
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+      >
+        {isSubmitting ? "Sending message..." : "Send message"}
+        <ArrowRight className="h-4 w-4" />
+      </button>
+      <p className="mt-4 text-xs leading-relaxed text-slate-500">
+        Your details are only used to respond to your inquiry.
+      </p>
     </form>
   );
 }

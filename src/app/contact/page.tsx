@@ -1,168 +1,86 @@
-import React, { Suspense } from "react";
+import React from "react";
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, FlaskConical, Mail } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { ScientificBadge } from "@/components/ScientificBadge";
-import { CONTACT_DEPARTMENTS, LAB_LOCATION } from "@/data/labData";
+import { LAB_LOCATION } from "@/data/labData";
 
 export const metadata: Metadata = {
   title: "Contact & Lab Inquiry",
   description:
-    "Contact AlphaGenomic Laboratory in Islamabad, Pakistan via info@alphagenomic.site for cancer research assays, flow cytometry, analytical chemistry, or manuscript editing.",
+    "Get in touch with AlphaGenomic about chemistry, laboratory research, or a collaboration. Send a message to info@alphagenomic.site.",
 };
 
 export default function ContactPage() {
   return (
     <main className="bg-slate-50 bio-grid-light">
-      {/* Header with Chemistry Lab Photo */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-white py-16 sm:py-20">
+      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url('/images/hero-chemistry-lab.jpg')" }}
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/90 to-slate-50/82"
+          className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/90 to-slate-50/75"
           aria-hidden="true"
         />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="max-w-2xl space-y-5">
             <ScientificBadge tone="teal" dot>
-              Islamabad Laboratory · {LAB_LOCATION.email}
+              AlphaGenomic · Chemistry &amp; Research
             </ScientificBadge>
-            <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-              Contact Our Lab &amp;{" "}
-              <span className="text-teal-700">Send Your Query</span>
+            <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-tight">
+              Let&apos;s talk about{" "}
+              <span className="text-teal-700">your research.</span>
             </h1>
             <p className="text-base leading-relaxed text-slate-700 sm:text-lg">
-              Submit your analytical chemistry testing request, flow cytometry
-              panel inquiry, nanoparticle formulation brief, or manuscript
-              editing draft directly to{" "}
-              <a
-                href={`mailto:${LAB_LOCATION.email}`}
-                className="font-mono font-semibold text-teal-800 underline"
-              >
-                {LAB_LOCATION.email}
-              </a>
-              .
+              Share a question or tell us a little about your project. We&apos;ll
+              make sure your message reaches the right people.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Main Content Grid */}
-      <section className="py-14 sm:py-18">
+      <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-12">
-            {/* Left Form */}
+          <div className="grid items-start gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <Suspense
-                fallback={
-                  <div className="lab-card rounded-2xl p-10 text-center font-mono text-sm text-teal-700">
-                    Initializing contact form...
-                  </div>
-                }
-              >
-                <ContactForm />
-              </Suspense>
+              <ContactForm />
             </div>
 
-            {/* Right Islamabad Location, Hours & Departmental Routing */}
-            <aside className="lg:col-span-5 space-y-6">
-              {/* Islamabad Lab Location & Working Hours Card */}
-              <div className="lab-card rounded-2xl p-6 sm:p-7 space-y-5">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">
-                    Laboratory Campus
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-800">
-                    <ShieldCheck className="h-3 w-3" />
-                    BSL-2 Certified
-                  </span>
+            <aside className="space-y-5 lg:col-span-5">
+              <div className="relative overflow-hidden rounded-2xl bg-slate-900 bio-grid-slate p-7 text-white shadow-lg sm:p-8">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-teal-400/30 bg-teal-400/10 text-teal-300">
+                  <FlaskConical className="h-6 w-6" />
                 </div>
-
-                <h2 className="text-xl font-bold text-slate-900">
-                  {LAB_LOCATION.facilityName}
+                <p className="mt-6 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
+                  Direct contact
+                </p>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight">
+                  A real conversation starts with a simple question.
                 </h2>
-
-                <div className="space-y-4 text-sm text-slate-700">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
-                    <div>
-                      <p className="font-semibold text-slate-900">
-                        {LAB_LOCATION.street}
-                      </p>
-                      <p className="text-slate-600">{LAB_LOCATION.cityRegion}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-                    <div>
-                      <p className="font-semibold text-slate-900">
-                        Laboratory &amp; Sample Receiving Hours
-                      </p>
-                      <p className="font-mono text-xs text-slate-600 mt-1">
-                        {LAB_LOCATION.hoursWeekday}
-                      </p>
-                      <p className="font-mono text-xs text-slate-600">
-                        {LAB_LOCATION.hoursSaturday}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <Phone className="h-4 w-4 shrink-0 text-teal-700" />
-                    <span className="font-mono text-xs font-medium text-slate-800">
-                      {LAB_LOCATION.phone}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 shrink-0 text-emerald-700" />
-                    <a
-                      href={`mailto:${LAB_LOCATION.email}`}
-                      className="font-mono text-xs font-semibold text-teal-800 hover:underline"
-                    >
-                      {LAB_LOCATION.email}
-                    </a>
-                  </div>
-                </div>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  No lengthy brief needed. Send us the basics and we&apos;ll take
+                  it from there.
+                </p>
+                <a
+                  href={`mailto:${LAB_LOCATION.email}`}
+                  className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-teal-200"
+                >
+                  <Mail className="h-4 w-4 text-teal-300" />
+                  {LAB_LOCATION.email}
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
               </div>
 
-              {/* Direct Departmental Email Routing */}
-              <div className="lab-card rounded-2xl p-6 sm:p-7 space-y-4">
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">
-                  Departmental Desk Routing
+              <div className="lab-card rounded-2xl p-6 sm:p-7">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">
+                  Helpful to include
                 </p>
-                <h2 className="text-lg font-bold text-slate-900">
-                  Unified Email &amp; Division Response SLAs
-                </h2>
-
-                <div className="space-y-3">
-                  {CONTACT_DEPARTMENTS.map((dept) => (
-                    <div
-                      key={dept.division}
-                      className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 transition-colors hover:border-teal-300"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-slate-900">
-                          {dept.division}
-                        </span>
-                        <span className="font-mono text-[10px] font-medium text-emerald-800">
-                          SLA {dept.responseSla}
-                        </span>
-                      </div>
-                      <a
-                        href={`mailto:${dept.email}`}
-                        className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-xs text-teal-800 hover:underline"
-                      >
-                        <Mail className="h-3.5 w-3.5" />
-                        {dept.email}
-                      </a>
-                    </div>
-                  ))}
-                </div>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  What you&apos;re working on, what you&apos;d like to know, and
+                  the best way to reach you. A phone number is optional.
+                </p>
               </div>
             </aside>
           </div>
