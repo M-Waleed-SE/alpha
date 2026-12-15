@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="210mm" height="297mm" fill="none">
+  <defs>
+    <linearGradient id="lhTopBar" x1="0" y1="0" x2="794" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="55%" stop-color="#0F766E" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="agHexGrad" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D9488" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="agLaserGrad" x1="8" y1="44" x2="56" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.3" />
+      <stop offset="50%" stop-color="#0EA5E9" stop-opacity="1" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+
+  <!-- A4 Paper Background -->
+  <rect width="794" height="1123" fill="#FFFFFF" />
+
+  <!-- Top Executive Accent Bar -->
+  <rect x="0" y="0" width="794" height="8" fill="url(#lhTopBar)" />
+
+  <!-- Subtle Molecular Watermark in Body -->
+  <g transform="translate(247, 420) scale(4.7)" opacity="0.035">
+    <polygon
+      points="32,10 51,21 51,43 32,54 13,43 13,21"
+      stroke="#0F766E"
+      stroke-width="2.2"
+      stroke-linejoin="round"
+    />
+    <circle cx="32" cy="32" r="12" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="4 3" />
+    <line x1="7" y1="44.5" x2="57" y2="19.5" stroke="#0284C7" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- Header Section -->
+  <g transform="translate(56, 42)">
+    <!-- Official AlphaGenomic Logo (BrandMark) -->
+    <g transform="scale(0.95)">
+      <rect width="64" height="64" rx="14" fill="#0F172A" />
+      <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#0D9488" stroke-opacity="0.45" stroke-width="1.5" />
+      <polygon
+        points="32,10 51,21 51,43 32,54 13,43 13,21"
+        stroke="url(#agHexGrad)"
+        stroke-width="2.8"
+        stroke-linejoin="round"
+        fill="#1E293B"
+        fill-opacity="0.65"
+      />
+      <circle cx="32" cy="32" r="12" stroke="#14B8A6" stroke-opacity="0.7" stroke-width="1.75" stroke-dasharray="4 3" />
+      <line x1="7" y1="44.5" x2="57" y2="19.5" stroke="url(#agLaserGrad)" stroke-width="2.8" stroke-linecap="round" />
+      <circle cx="32" cy="10" r="2.4" fill="#38BDF8" />
+      <circle cx="51" cy="21" r="2.4" fill="#10B981" />
+      <circle cx="51" cy="43" r="2.4" fill="#38BDF8" />
+      <circle cx="32" cy="54" r="2.4" fill="#10B981" />
+      <circle cx="13" cy="43" r="2.4" fill="#38BDF8" />
+      <circle cx="13" cy="21" r="2.4" fill="#10B981" />
+      <circle cx="32" cy="32" r="3.4" fill="#F8FAFC" />
+    </g>
+
+    <!-- Brand Wordmark & Division Line -->
+    <text x="76" y="26" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#0F172A" letter-spacing="-0.4">
+      Alpha<tspan fill="#0F766E">Genomic</tspan>
+    </text>
+    <text x="76" y="43" font-family="Courier New, monospace" font-size="9.5" font-weight="700" fill="#475569" letter-spacing="1.6">
+      RESEARCH INSTITUTE &amp; ANALYTICAL LABORATORIES
+    </text>
+    <text x="76" y="58" font-family="Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">
+      Oncology · Flow Cytometry · Nanotechnology · Analytical Chemistry · Scientific Editing
+    </text>
+
+    <!-- Right-Aligned Contact Details -->
+    <g transform="translate(682, 0)" text-anchor="end">
+      <text x="0" y="15" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#0F766E">
+        www.alphagenomic.site
+      </text>
+      <text x="0" y="31" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">
+        info@alphagenomic.site
+      </text>
+      <text x="0" y="46" font-family="Arial, Helvetica, sans-serif" font-size="9.5" fill="#475569">
+        +92 (51) 844-0192
+      </text>
+      <text x="0" y="61" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#64748B">
+        Plot 14-B, Sector H-8/2, Islamabad 44000, Pakistan
+      </text>
+    </g>
+  </g>
+
+  <!-- Header Divider Rule -->
+  <line x1="56" y1="126" x2="738" y2="126" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="56" y="125" width="110" height="2.5" fill="#0F766E" />
+
+  <!-- Bottom Footer Rule & Accreditation Strip -->
+  <line x1="56" y1="1032" x2="738" y2="1032" stroke="#CBD5E1" stroke-width="1" />
+  <text x="56" y="1054" font-family="Courier New, monospace" font-size="8.5" font-weight="700" fill="#0F766E" letter-spacing="1">
+    ISO 9001:2015 RESEARCH QA  ·  GLP-ALIGNED SOPs  ·  BSL-2 CERTIFIED  ·  MIQE &amp; MIFLOWCYT COMPLIANT
+  </text>
+  <text x="56" y="1072" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#475569">
+    AlphaGenomic Analytical Laboratories · Plot 14-B, Bio-Sciences &amp; Analytical Complex, Sector H-8/2, Islamabad 44000, Pakistan
+  </text>
+  <text x="738" y="1072" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="600" fill="#0F766E">
+    info@alphagenomic.site  |  www.alphagenomic.site
+  </text>
+
+  <!-- Bottom Edge Bar -->
+  <rect x="0" y="1117" width="794" height="6" fill="url(#lhTopBar)" />
+</svg>

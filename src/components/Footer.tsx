@@ -31,6 +31,7 @@ const QUICK_LINKS = [
   { label: "Institute Overview", href: "/" },
   { label: "Alpha Nanogen Lab & Board", href: "/about" },
   { label: "Full Services Catalog", href: "/services" },
+  { label: "Company Letterhead", href: "/letterhead" },
   { label: "Contact our team", href: "/contact" },
 ];
 
@@ -127,6 +128,17 @@ export function Footer() {
                   className="hover:text-white transition-colors"
                 >
                   {LAB_LOCATION.email}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="font-mono text-[11px] text-teal-300">WEB</span>
+                <a
+                  href="https://www.alphagenomic.site"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  www.alphagenomic.site
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
