@@ -8,7 +8,7 @@ import { LAB_LOCATION } from "@/data/labData";
 export const metadata: Metadata = {
   title: "Contact & Lab Inquiry",
   description:
-    "Get in touch with AlphaGenomic about chemistry, laboratory research, or a collaboration. Send a message to info@alphagenomic.site.",
+    "Get in touch with OncoRedox Lab about chemistry, laboratory research, or a collaboration. Send a message to info@oncoredoxlab.online.",
 };
 
 export default function ContactPage() {
@@ -27,7 +27,7 @@ export default function ContactPage() {
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <div className="max-w-2xl space-y-5">
             <ScientificBadge tone="teal" dot>
-              AlphaGenomic · Chemistry &amp; Research
+              OncoRedox Lab · Chemistry &amp; Research
             </ScientificBadge>
             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-tight">
               Let&apos;s talk about{" "}

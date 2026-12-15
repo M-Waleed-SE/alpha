@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { AlertCircle, ArrowRight, CheckCircle2, Mail } from "lucide-react";
 
-const TARGET_EMAIL = "info@alphagenomic.site";
+const TARGET_EMAIL = "info@oncoredoxlab.online";
 
 interface FormErrors {
   name?: string;

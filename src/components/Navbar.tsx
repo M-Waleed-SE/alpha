@@ -34,7 +34,7 @@ export function Navbar() {
           />
           <div className="flex flex-col">
             <span className="text-lg font-bold tracking-tight text-slate-900 leading-none">
-              Alpha<span className="text-teal-700">Genomic</span>
+              OncoRedox <span className="text-teal-700">Lab</span>
             </span>
             <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
               Chemistry &amp; Research Lab

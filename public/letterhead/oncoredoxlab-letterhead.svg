@@ -36,7 +36,7 @@
 
   <!-- Header Section -->
   <g transform="translate(56, 42)">
-    <!-- Official AlphaGenomic Logo (BrandMark) -->
+    <!-- Official OncoRedox Lab Logo (BrandMark) -->
     <g transform="scale(0.95)">
       <rect width="64" height="64" rx="14" fill="#0F172A" />
       <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#0D9488" stroke-opacity="0.45" stroke-width="1.5" />
@@ -61,10 +61,10 @@
 
     <!-- Brand Wordmark & Division Line -->
     <text x="76" y="26" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#0F172A" letter-spacing="-0.4">
-      Alpha<tspan fill="#0F766E">Genomic</tspan>
+      Onco<tspan fill="#0F766E">Redox Lab</tspan>
     </text>
     <text x="76" y="43" font-family="Courier New, monospace" font-size="9.5" font-weight="700" fill="#475569" letter-spacing="1.6">
-      RESEARCH INSTITUTE &amp; ANALYTICAL LABORATORIES
+      ONCOLOGY · CHEMISTRY &amp; RESEARCH LAB
     </text>
     <text x="76" y="58" font-family="Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">
       Oncology · Flow Cytometry · Nanotechnology · Analytical Chemistry · Scientific Editing
@@ -73,16 +73,16 @@
     <!-- Right-Aligned Contact Details -->
     <g transform="translate(682, 0)" text-anchor="end">
       <text x="0" y="15" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#0F766E">
-        www.alphagenomic.site
+        www.oncoredoxlab.online
       </text>
       <text x="0" y="31" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">
-        info@alphagenomic.site
+        info@oncoredoxlab.online
       </text>
       <text x="0" y="46" font-family="Arial, Helvetica, sans-serif" font-size="9.5" fill="#475569">
         +92 (51) 844-0192
       </text>
       <text x="0" y="61" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#64748B">
-        Plot 14-B, Sector H-8/2, Islamabad 44000, Pakistan
+        Headquarters: China · Malaysia · Indonesia
       </text>
     </g>
   </g>
@@ -97,10 +97,10 @@
     ISO 9001:2015 RESEARCH QA  ·  GLP-ALIGNED SOPs  ·  BSL-2 CERTIFIED  ·  MIQE &amp; MIFLOWCYT COMPLIANT
   </text>
   <text x="56" y="1072" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#475569">
-    AlphaGenomic Analytical Laboratories · Plot 14-B, Bio-Sciences &amp; Analytical Complex, Sector H-8/2, Islamabad 44000, Pakistan
+    OncoRedox Lab · Headquarters: China · Malaysia · Indonesia
   </text>
   <text x="738" y="1072" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="600" fill="#0F766E">
-    info@alphagenomic.site  |  www.alphagenomic.site
+    info@oncoredoxlab.online  |  www.oncoredoxlab.online
   </text>
 
   <!-- Bottom Edge Bar -->

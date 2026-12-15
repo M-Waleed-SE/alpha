@@ -8,7 +8,7 @@ import { ServicesCatalog } from "@/components/ServicesCatalog";
 export const metadata: Metadata = {
   title: "Research & Laboratory Services",
   description:
-    "Browse AlphaGenomic's catalog of cancer research assays, 18-color flow cytometry, molecular biology, nanoparticle synthesis, analytical chemistry, and manuscript editing.",
+    "Browse OncoRedox Lab's catalog of cancer research assays, 18-color flow cytometry, molecular biology, nanoparticle synthesis, analytical chemistry, and manuscript editing.",
 };
 
 export default function ServicesPage() {

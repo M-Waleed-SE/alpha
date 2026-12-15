@@ -206,7 +206,7 @@ export const LAB_INFRASTRUCTURE: LabInstrument[] = [
     id: "inst-nano-dls",
     code: "INST-NAN-02",
     name: "DLS / Zeta Potential & Microfluidic Synthesizer",
-    suite: "Alpha Nanogen Formulation Suite",
+    suite: "OncoRedox Nanomedicine Formulation Suite",
     capabilities:
       "Non-invasive 173° backscatter particle sizing coupled with laminar-flow microfluidic mixing for reproducible LNP and PLGA nanoparticle synthesis.",
     specs: ["173° Backscatter DLS", "Electrophoretic Zeta", "PDI < 0.12 Control"],
@@ -247,7 +247,7 @@ export const ADVISORY_BOARD: AdvisoryMember[] = [
     name: "Dr. Tariq Mansoor, Ph.D.",
     role: "Director of Nanomedicine & Analytical Chemistry",
     credentials: "Ph.D. Polymer & Colloid Chemistry · Chartered Chemist",
-    division: "Alpha Nanogen Lab",
+    division: "OncoRedox Lab",
     focus:
       "Stimuli-responsive polymeric nanocarriers, targeted siRNA lipid nanoparticles, and spectroscopic purity validation.",
     publications: "51 peer-reviewed articles · 9 nanotech patents",
@@ -282,35 +282,35 @@ export const COMPLIANCE_STANDARDS = [
 ];
 
 export const LAB_LOCATION = {
-  facilityName: "AlphaGenomic Research Institute & Analytical Lab",
-  street: "Plot 14-B, Bio-Sciences & Analytical Complex, Sector H-8/2",
-  cityRegion: "Islamabad 44000, Pakistan",
+  facilityName: "OncoRedox Lab",
+  street: "Headquarters",
+  cityRegion: "China · Malaysia · Indonesia",
   phone: "+92 (51) 844-0192",
-  email: "info@alphagenomic.site",
-  domain: "alphagenomic.site",
-  hoursWeekday: "Mon–Fri: 09:00 – 17:30 PKT (Wet-Lab & Sample Intake)",
-  hoursSaturday: "Sat: 09:00 – 14:00 PKT (Scheduled Flow Cytometry Sorts)",
+  email: "info@oncoredoxlab.online",
+  domain: "oncoredoxlab.online",
+  hoursWeekday: "Mon–Fri: 09:00 – 17:30 (Wet-Lab & Sample Intake)",
+  hoursSaturday: "Sat: 09:00 – 14:00 (Scheduled Flow Cytometry Sorts)",
 };
 
 export const CONTACT_DEPARTMENTS = [
   {
     division: "Oncology & Molecular Assays",
-    email: "info@alphagenomic.site",
+    email: "info@oncoredoxlab.online",
     responseSla: "< 12 Business Hours",
   },
   {
     division: "Flow Cytometry Core",
-    email: "info@alphagenomic.site",
+    email: "info@oncoredoxlab.online",
     responseSla: "< 12 Business Hours",
   },
   {
     division: "Analytical Chemistry & Nanotech",
-    email: "info@alphagenomic.site",
+    email: "info@oncoredoxlab.online",
     responseSla: "< 24 Business Hours",
   },
   {
     division: "Manuscript & Publication Desk",
-    email: "info@alphagenomic.site",
+    email: "info@oncoredoxlab.online",
     responseSla: "< 6 Business Hours",
   },
 ];

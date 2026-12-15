@@ -51,7 +51,7 @@ export default function HomePage() {
             {/* Left Hero Copy */}
             <div className="lg:col-span-6 space-y-6">
               <ScientificBadge tone="teal" dot>
-                Analytical Chemistry, Oncology &amp; Cytometry Lab · Islamabad
+                Analytical Chemistry, Oncology &amp; Cytometry Lab · China · Malaysia · Indonesia
               </ScientificBadge>
 
               <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.12]">
@@ -62,7 +62,7 @@ export default function HomePage() {
               </h1>
 
               <p className="max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">
-                AlphaGenomic is a specialized chemical and biological research
+                OncoRedox Lab is a specialized chemical and biological research
                 laboratory delivering calibrated flow cytometry, targeted
                 nanoparticle synthesis, cancer cell assays, molecular genetics,
                 and peer-reviewed scientific manuscript editing.
@@ -138,7 +138,7 @@ export default function HomePage() {
             theme="light"
             eyebrow="Five Specialized Disciplines"
             title="Integrated Wet-Lab, Analytical & Editorial Pillars"
-            description="Every AlphaGenomic project pairs senior experimental chemists and biologists with calibrated instrumentation and publication-grade analytical pipelines."
+            description="Every OncoRedox Lab project pairs senior experimental chemists and biologists with calibrated instrumentation and publication-grade analytical pipelines."
           />
 
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -314,13 +314,13 @@ export default function HomePage() {
           <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm lg:flex-row lg:items-center lg:p-10">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-700">
-                Sample Intake &amp; Direct Inquiries · info@alphagenomic.site
+                Sample Intake &amp; Direct Inquiries · info@oncoredoxlab.online
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                 Accelerate Your Next Discovery From Bench to Publication
               </h2>
               <p className="mt-2 text-sm text-slate-600 sm:text-base">
-                Contact our Islamabad laboratory team for custom flow cytometry
+                Contact our headquarters team for custom flow cytometry
                 panels, analytical chemistry testing, nanomaterial synthesis, or
                 manuscript editing.
               </p>

@@ -5,7 +5,7 @@ import { LetterheadStudio } from "@/components/LetterheadStudio";
 export const metadata: Metadata = {
   title: "Official Company Letterhead",
   description:
-    "Print-ready A4 corporate letterhead for AlphaGenomic featuring the official logo, info@alphagenomic.site, www.alphagenomic.site, and Islamabad laboratory address.",
+    "Print-ready A4 corporate letterhead for OncoRedox Lab featuring the official logo, info@oncoredoxlab.online, www.oncoredoxlab.online, and headquarters in China, Malaysia and Indonesia.",
 };
 
 export default function LetterheadPage() {

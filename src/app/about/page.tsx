@@ -22,7 +22,7 @@ import {
 export const metadata: Metadata = {
   title: "About & Lab Infrastructure",
   description:
-    "Explore AlphaGenomic's mission, Alpha Nanogen Lab instrumentation suites in Islamabad, GLP-aligned oncology infrastructure, and Scientific Advisory Board.",
+    "Explore OncoRedox Lab's mission, headquarters in China, Malaysia and Indonesia, GLP-aligned oncology infrastructure, and Scientific Advisory Board.",
 };
 
 export default function AboutPage() {
@@ -43,7 +43,7 @@ export default function AboutPage() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-5">
             <ScientificBadge tone="teal" dot>
-              Institute Profile // AlphaGenomic &amp; Alpha Nanogen Lab
+              Institute Profile // OncoRedox Lab
             </ScientificBadge>
             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
               Bridging Wet-Lab Chemistry with{" "}
@@ -51,7 +51,7 @@ export default function AboutPage() {
               <span className="text-emerald-700">Nanomedicine</span>
             </h1>
             <p className="text-base leading-relaxed text-slate-700 sm:text-lg">
-              Headquartered in Islamabad, Pakistan, AlphaGenomic operates as an
+              Headquartered in China, Malaysia and Indonesia, OncoRedox Lab operates as an
               interdisciplinary chemistry and biomedical research laboratory—uniting
               cancer biology, multi-laser flow cytometry, nanomaterial synthesis,
               and peer-reviewed scientific manuscript editing.
@@ -131,7 +131,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Alpha Nanogen Lab Infrastructure (Deep Clinical Slate with Instrument Photo Backdrop) */}
+      {/* OncoRedox Lab Infrastructure (Deep Clinical Slate with Instrument Photo Backdrop) */}
       <section className="relative overflow-hidden bg-slate-900 py-20 text-white">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-12"
@@ -141,7 +141,7 @@ export default function AboutPage() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             theme="dark"
-            eyebrow="Alpha Nanogen Lab Infrastructure"
+            eyebrow="OncoRedox Lab Infrastructure"
             title="Calibrated Instrumentation & Analytical Suites"
             description="Our BSL-2 laboratories house multi-laser spectral cytometers, microfluidic nanoparticle synthesizers, spectroscopic benches, and automated thermal cyclers."
           />
@@ -257,8 +257,8 @@ export default function AboutPage() {
                 Collaborate With Our Division Directors
               </h3>
               <p className="mt-1 text-sm text-slate-300">
-                Schedule a technical feasibility review with our Islamabad
-                laboratory team at info@alphagenomic.site.
+                Schedule a technical feasibility review with our headquarters
+                team at info@oncoredoxlab.online.
               </p>
             </div>
             <Link

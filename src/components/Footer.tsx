@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Mail, MapPin, ShieldCheck } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { COMPLIANCE_STANDARDS, LAB_LOCATION } from "@/data/labData";
 
@@ -29,7 +29,7 @@ const DIVISION_LINKS = [
 
 const QUICK_LINKS = [
   { label: "Institute Overview", href: "/" },
-  { label: "Alpha Nanogen Lab & Board", href: "/about" },
+  { label: "OncoRedox Lab & Board", href: "/about" },
   { label: "Full Services Catalog", href: "/services" },
   { label: "Company Letterhead", href: "/letterhead" },
   { label: "Contact our team", href: "/contact" },
@@ -109,10 +109,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact & Islamabad Campus */}
+          {/* Contact & Headquarters */}
           <div>
             <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-300">
-              Islamabad Laboratory
+              Headquarters
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-400">
               <li className="flex items-start gap-2.5">
@@ -133,32 +133,24 @@ export function Footer() {
               <li className="flex items-center gap-2.5">
                 <span className="font-mono text-[11px] text-teal-300">WEB</span>
                 <a
-                  href="https://www.alphagenomic.site"
+                  href="https://www.oncoredoxlab.online"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
                 >
-                  www.alphagenomic.site
+                  www.oncoredoxlab.online
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-teal-400" />
-                <span className="font-mono text-xs">{LAB_LOCATION.phone}</span>
-              </li>
             </ul>
-            <p className="mt-4 rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 font-mono text-[11px] text-slate-400">
-              {LAB_LOCATION.hoursWeekday}
-            </p>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
           <p>
-            © 2026 AlphaGenomic Research Institute &amp; Analytical
-            Laboratories ({LAB_LOCATION.domain}). All rights reserved.
+            © 2026 OncoRedox Lab ({LAB_LOCATION.domain}). All rights reserved.
           </p>
           <p className="font-mono text-[11px] text-slate-500">
-            ISLAMABAD, PAKISTAN // ISO 9001:2015 // GLP-ALIGNED
+            CHINA · MALAYSIA · INDONESIA // ISO 9001:2015 // GLP-ALIGNED
           </p>
         </div>
       </div>

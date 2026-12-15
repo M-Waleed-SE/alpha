@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const RECIPIENT_EMAIL = process.env.CONTACT_TO_EMAIL || "info@alphagenomic.site";
+const RECIPIENT_EMAIL = process.env.CONTACT_TO_EMAIL || "info@oncoredoxlab.online";
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -54,7 +54,7 @@ export async function POST(request: Request) {
 
   const fromAddress =
     process.env.CONTACT_FROM_EMAIL ||
-    "AlphaGenomic Website <noreply@alphagenomic.site>";
+    "OncoRedox Lab Website <noreply@oncoredoxlab.online>";
   const text = [
     `Name: ${name}`,
     `Email: ${email}`,

@@ -18,13 +18,13 @@ interface LetterContent {
 
 const TEMPLATES: Record<TemplateId, LetterContent> = {
   correspondence: {
-    refNumber: "AG/ISB/2026/0418",
+    refNumber: "ORL/HQ/2026/0418",
     date: "December 15, 2026",
     recipient:
-      "Dr. Kamran Siddiqui\nDepartment of Pharmaceutical & Oncology Sciences\nIslamabad, Pakistan",
+      "Research Correspondence\nDepartment of Pharmaceutical & Oncology Sciences\nChina · Malaysia · Indonesia",
     subject:
       "Confirmation of Multi-Laser Flow Cytometry & Nanocarrier Characterization Protocol",
-    body: "Dear Dr. Siddiqui,\n\nThank you for engaging AlphaGenomic Research Institute & Analytical Laboratories for your preclinical oncology and nanomaterial characterization study.\n\nOur Analytical Chemistry and Flow Cytometry divisions have reviewed the submitted compound specifications and sample matrix. All assays will be executed under GLP-aligned standard operating procedures, including triplicate 173° Dynamic Light Scattering (DLS), Zeta potential verification, and 5-laser spectral immunophenotyping.\n\nUpon completion, you will receive a signed Certificate of Analysis (CoA), raw FCS 3.1/chromatography datasets, and publication-ready summary plots. Please direct any protocol amendments to info@alphagenomic.site referencing the tracking number above.\n\nSincerely,",
+    body: "Dear Dr. Siddiqui,\n\nThank you for engaging OncoRedox Lab for your preclinical oncology and nanomaterial characterization study.\n\nOur Analytical Chemistry and Flow Cytometry divisions have reviewed the submitted compound specifications and sample matrix. All assays will be executed under GLP-aligned standard operating procedures, including triplicate 173° Dynamic Light Scattering (DLS), Zeta potential verification, and 5-laser spectral immunophenotyping.\n\nUpon completion, you will receive a signed Certificate of Analysis (CoA), raw FCS 3.1/chromatography datasets, and publication-ready summary plots. Please direct any protocol amendments to info@oncoredoxlab.online referencing the tracking number above.\n\nSincerely,",
     signatoryName: "Dr. Tariq Mansoor, Ph.D.",
     signatoryTitle: "Director of Nanomedicine & Analytical Chemistry",
   },
@@ -35,9 +35,9 @@ const TEMPLATES: Record<TemplateId, LetterContent> = {
       "Quality Assurance & Research Collaborations Desk\nCollaborating Partner Institution",
     subject:
       "Certificate of Analytical Characterization — Polymeric Nanocarrier Batch #NP-26B",
-    body: "To Whom It May Concern,\n\nThis document certifies that the submitted colloidal nanoparticle formulation (Batch #NP-26B) has completed physicochemical characterization at AlphaGenomic Analytical Laboratories, Islamabad.\n\nSummary Analytical Parameters:\n• Hydrodynamic Diameter (Z-Average, DLS): 84.6 nm ± 1.4 nm\n• Polydispersity Index (PDI): 0.089 (monodisperse dispersion)\n• Surface Zeta Potential: -31.4 mV at pH 7.4\n• API Encapsulation Efficiency (RP-HPLC-DAD): 92.8%\n\nComplete ATR-FTIR spectra, chromatograms, and raw replicate spreadsheets accompany this certified cover letter.",
+    body: "To Whom It May Concern,\n\nThis document certifies that the submitted colloidal nanoparticle formulation (Batch #NP-26B) has completed physicochemical characterization at OncoRedox Lab.\n\nSummary Analytical Parameters:\n• Hydrodynamic Diameter (Z-Average, DLS): 84.6 nm ± 1.4 nm\n• Polydispersity Index (PDI): 0.089 (monodisperse dispersion)\n• Surface Zeta Potential: -31.4 mV at pH 7.4\n• API Encapsulation Efficiency (RP-HPLC-DAD): 92.8%\n\nComplete ATR-FTIR spectra, chromatograms, and raw replicate spreadsheets accompany this certified cover letter.",
     signatoryName: "Dr. Elena Rostova, Ph.D.",
-    signatoryTitle: "Chief Scientific Officer, AlphaGenomic",
+    signatoryTitle: "Chief Scientific Officer, OncoRedox Lab",
   },
   blank: {
     refNumber: "",
@@ -72,12 +72,12 @@ export function LetterheadStudio() {
               Corporate Identity &amp; Print Stationery
             </p>
             <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-slate-900">
-              AlphaGenomic Official Company Letterhead
+              OncoRedox Lab Official Company Letterhead
             </h1>
             <p className="mt-1.5 text-sm text-slate-600">
               Print or export to PDF (A4), or download the blank vector SVG template with
-              your logo, <span className="font-mono text-teal-800">info@alphagenomic.site</span>,
-              and <span className="font-mono text-teal-800">www.alphagenomic.site</span>.
+              your logo, <span className="font-mono text-teal-800">info@oncoredoxlab.online</span>,
+              and <span className="font-mono text-teal-800">www.oncoredoxlab.online</span>.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -90,8 +90,8 @@ export function LetterheadStudio() {
               Print / Save as PDF
             </button>
             <a
-              href="/letterhead/alphagenomic-letterhead.svg"
-              download="AlphaGenomic-Letterhead-A4.svg"
+              href="/letterhead/oncoredoxlab-letterhead.svg"
+              download="OncoRedoxLab-Letterhead-A4.svg"
               className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm hover:border-teal-600 hover:text-teal-800 transition-colors"
             >
               <Download className="h-4 w-4" />
@@ -292,11 +292,11 @@ export function LetterheadStudio() {
                   <div className="space-y-1.5 text-left sm:text-right text-[11.5px] text-slate-700">
                     <div className="flex items-center gap-2 sm:justify-end font-semibold text-teal-800">
                       <Globe className="h-3.5 w-3.5 text-teal-700 shrink-0" />
-                      <span>www.alphagenomic.site</span>
+                      <span>www.oncoredoxlab.online</span>
                     </div>
                     <div className="flex items-center gap-2 sm:justify-end font-semibold text-slate-900">
                       <Mail className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
-                      <span>info@alphagenomic.site</span>
+                      <span>info@oncoredoxlab.online</span>
                     </div>
                     <div className="flex items-center gap-2 sm:justify-end text-slate-600">
                       <Phone className="h-3.5 w-3.5 text-slate-500 shrink-0" />
@@ -304,7 +304,7 @@ export function LetterheadStudio() {
                     </div>
                     <div className="flex items-start gap-2 sm:justify-end text-slate-500">
                       <MapPin className="mt-0.5 h-3.5 w-3.5 text-slate-400 shrink-0" />
-                      <span>Plot 14-B, Sector H-8/2, Islamabad 44000, Pakistan</span>
+                      <span>Headquarters: China · Malaysia · Indonesia</span>
                     </div>
                   </div>
                 </div>
@@ -365,7 +365,7 @@ export function LetterheadStudio() {
                         </p>
                       )}
                       <p className="text-[11px] text-slate-500">
-                        AlphaGenomic Research Institute &amp; Analytical Laboratories
+                        OncoRedox Lab
                       </p>
                     </div>
                   )}
@@ -381,10 +381,10 @@ export function LetterheadStudio() {
                   <div className="flex flex-col justify-between gap-1 text-[10.5px] text-slate-600 sm:flex-row sm:items-center">
                     <span>
                       Plot 14-B, Bio-Sciences &amp; Analytical Complex, Sector H-8/2,
-                      Islamabad 44000, Pakistan
+                      Headquarters: China · Malaysia · Indonesia
                     </span>
                     <span className="font-mono font-semibold text-teal-800">
-                      info@alphagenomic.site | www.alphagenomic.site
+                      info@oncoredoxlab.online | www.oncoredoxlab.online
                     </span>
                   </div>
                 </div>

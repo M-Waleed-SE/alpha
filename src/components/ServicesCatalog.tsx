@@ -126,7 +126,7 @@ export function ServicesCatalog() {
           </p>
           <p className="mt-2 text-sm text-slate-600">
             Try clearing your search term or switching back to &ldquo;All&rdquo;
-            categories, or contact info@alphagenomic.site for a custom protocol.
+            categories, or contact info@oncoredoxlab.online for a custom protocol.
           </p>
         </div>
       ) : (
