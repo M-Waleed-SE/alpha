@@ -25,89 +25,77 @@ export function BrandMark({ className = "", size = 36 }: BrandMarkProps) {
           y2="56"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#06B6D4" />
-          <stop offset="100%" stopColor="#10B981" />
+          <stop offset="0%" stopColor="#0D9488" />
+          <stop offset="100%" stopColor="#0284C7" />
         </linearGradient>
         <linearGradient
           id="agLaserGrad"
-          x1="6"
-          y1="46"
-          x2="58"
-          y2="18"
+          x1="8"
+          y1="44"
+          x2="56"
+          y2="20"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.2" />
-          <stop offset="45%" stopColor="#06B6D4" stopOpacity="1" />
-          <stop offset="50%" stopColor="#E0F2FE" stopOpacity="1" />
-          <stop offset="55%" stopColor="#06B6D4" stopOpacity="1" />
-          <stop offset="100%" stopColor="#10B981" stopOpacity="0.25" />
+          <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.3" />
+          <stop offset="50%" stopColor="#0EA5E9" stopOpacity="1" />
+          <stop offset="100%" stopColor="#10B981" stopOpacity="0.35" />
         </linearGradient>
       </defs>
 
-      <rect width="64" height="64" rx="14" fill="#090D16" />
+      <rect width="64" height="64" rx="14" fill="#0F172A" />
       <rect
         x="1.5"
         y="1.5"
         width="61"
         height="61"
         rx="12.5"
-        stroke="#06B6D4"
-        strokeOpacity="0.32"
+        stroke="#0D9488"
+        strokeOpacity="0.45"
         strokeWidth="1.5"
       />
 
-      {/* Outer Benzene / Nanoparticle Lattice */}
+      {/* Benzene / Molecular Lattice */}
       <polygon
         points="32,10 51,21 51,43 32,54 13,43 13,21"
         stroke="url(#agHexGrad)"
-        strokeWidth="2.6"
+        strokeWidth="2.8"
         strokeLinejoin="round"
-        fill="#111827"
-        fillOpacity="0.72"
+        fill="#1E293B"
+        fillOpacity="0.65"
       />
 
       {/* Inner Conjugated Aromatic Ring */}
-      <polygon
-        points="32,18 44,25 44,39 32,46 20,39 20,25"
-        stroke="#10B981"
-        strokeOpacity="0.65"
-        strokeWidth="1.5"
-        strokeDasharray="5 3"
-        strokeLinejoin="round"
+      <circle
+        cx="32"
+        cy="32"
+        r="12"
+        stroke="#14B8A6"
+        strokeOpacity="0.7"
+        strokeWidth="1.75"
+        strokeDasharray="4 3"
       />
 
-      {/* Intersecting Cytometry Laser Beam */}
+      {/* Optical Cytometry Beam */}
       <line
-        x1="6"
-        y1="45"
-        x2="58"
-        y2="19"
+        x1="7"
+        y1="44.5"
+        x2="57"
+        y2="19.5"
         stroke="url(#agLaserGrad)"
-        strokeWidth="3.2"
+        strokeWidth="2.8"
         strokeLinecap="round"
       />
-      <line
-        x1="10"
-        y1="43"
-        x2="54"
-        y2="21"
-        stroke="#E0F2FE"
-        strokeWidth="1"
-        strokeLinecap="round"
-        strokeOpacity="0.9"
-      />
 
-      {/* Lattice Vertex Nodes */}
-      <circle cx="32" cy="10" r="2.3" fill="#06B6D4" />
-      <circle cx="51" cy="21" r="2.3" fill="#10B981" />
-      <circle cx="51" cy="43" r="2.3" fill="#06B6D4" />
-      <circle cx="32" cy="54" r="2.3" fill="#10B981" />
-      <circle cx="13" cy="43" r="2.3" fill="#06B6D4" />
-      <circle cx="13" cy="21" r="2.3" fill="#10B981" />
+      {/* Molecular Vertex Nodes */}
+      <circle cx="32" cy="10" r="2.4" fill="#38BDF8" />
+      <circle cx="51" cy="21" r="2.4" fill="#10B981" />
+      <circle cx="51" cy="43" r="2.4" fill="#38BDF8" />
+      <circle cx="32" cy="54" r="2.4" fill="#10B981" />
+      <circle cx="13" cy="43" r="2.4" fill="#38BDF8" />
+      <circle cx="13" cy="21" r="2.4" fill="#10B981" />
 
-      {/* Central Scattering Focal Core */}
-      <circle cx="32" cy="32" r="5" fill="#06B6D4" fillOpacity="0.28" />
-      <circle cx="32" cy="32" r="2.7" fill="#E0F2FE" />
+      {/* Central Focal Node */}
+      <circle cx="32" cy="32" r="3.4" fill="#F8FAFC" />
     </svg>
   );
 }

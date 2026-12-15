@@ -49,21 +49,21 @@ function AnimatedMetricCard({
       : Math.round(displayValue).toLocaleString("en-US");
 
   return (
-    <div className="glass-card glass-card-hover rounded-xl p-6">
+    <div className="lab-card rounded-xl p-6">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-cyan-laser">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-700">
           {metric.code}
         </span>
-        <span className="rounded bg-emerald-bio/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300 border border-emerald-bio/25">
+        <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-800 border border-emerald-200">
           {metric.unit}
         </span>
       </div>
-      <p className="mt-4 font-mono text-3xl font-bold tracking-tight text-lab-white sm:text-4xl">
+      <p className="mt-4 font-mono text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
         {formatted}
-        <span className="text-cyan-laser">{suffix}</span>
+        <span className="text-teal-700">{suffix}</span>
       </p>
-      <h3 className="mt-2 text-sm font-semibold text-slate-100">{metric.label}</h3>
-      <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{metric.detail}</p>
+      <h3 className="mt-2 text-sm font-semibold text-slate-900">{metric.label}</h3>
+      <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{metric.detail}</p>
     </div>
   );
 }

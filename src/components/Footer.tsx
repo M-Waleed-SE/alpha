@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { BrandMark } from "./BrandMark";
-import { COMPLIANCE_STANDARDS } from "@/data/labData";
+import { COMPLIANCE_STANDARDS, LAB_LOCATION } from "@/data/labData";
 
 const DIVISION_LINKS = [
   {
@@ -10,7 +10,7 @@ const DIVISION_LINKS = [
     href: "/services?category=Oncology+%26+Molecular+Biology",
   },
   {
-    label: "Advanced Flow Cytometry",
+    label: "Analytical Flow Cytometry",
     href: "/services?category=Flow+Cytometry",
   },
   {
@@ -31,12 +31,12 @@ const QUICK_LINKS = [
   { label: "Institute Overview", href: "/" },
   { label: "Alpha Nanogen Lab & Board", href: "/about" },
   { label: "Full Services Catalog", href: "/services" },
-  { label: "Submit Assay or Manuscript", href: "/contact" },
+  { label: "Contact & Send Query", href: "/contact" },
 ];
 
 export function Footer() {
   return (
-    <footer className="border-t border-cyan-laser/20 bg-obsidian text-slate-300">
+    <footer className="border-t border-slate-800 bg-slate-900 text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
@@ -44,26 +44,26 @@ export function Footer() {
             <Link href="/" className="inline-flex items-center gap-3">
               <BrandMark size={40} />
               <div>
-                <p className="text-lg font-bold tracking-tight text-lab-white">
-                  Alpha<span className="text-cyan-laser">Genomic</span>
+                <p className="text-lg font-bold tracking-tight text-white">
+                  Alpha<span className="text-teal-400">Genomic</span>
                 </p>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-bio">
-                  Research &amp; Analytical Lab
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-400">
+                  Chemistry &amp; Research Lab
                 </p>
               </div>
             </Link>
             <p className="text-sm leading-relaxed text-slate-400">
-              Advancing translational oncology, 5-laser spectral flow cytometry,
-              nanomedicine synthesis, and peer-reviewed scientific publishing
-              under rigorous Bio-Quantum Precision standards.
+              Specialized scientific institute advancing cancer research,
+              multi-laser flow cytometry, analytical chemistry, nanomaterial
+              synthesis, and peer-reviewed biological manuscript editing.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               {COMPLIANCE_STANDARDS.map((badge) => (
                 <span
                   key={badge}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-emerald-bio/25 bg-emerald-bio/10 px-2.5 py-1 font-mono text-[10px] text-emerald-300"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[10px] text-teal-200"
                 >
-                  <ShieldCheck className="h-3 w-3 text-emerald-bio" />
+                  <ShieldCheck className="h-3 w-3 text-emerald-400" />
                   {badge}
                 </span>
               ))}
@@ -72,7 +72,7 @@ export function Footer() {
 
           {/* Lab Divisions */}
           <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-laser">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-300">
               Lab Divisions
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -80,7 +80,7 @@ export function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-slate-400 transition-colors hover:text-cyan-300"
+                    className="text-slate-400 transition-colors hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -91,7 +91,7 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-laser">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-300">
               Institute Links
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -99,7 +99,7 @@ export function Footer() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-slate-400 transition-colors hover:text-cyan-300"
+                    className="text-slate-400 transition-colors hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -108,46 +108,45 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact & Campus */}
+          {/* Contact & Islamabad Campus */}
           <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-laser">
-              Laboratory Desk
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-300">
+              Islamabad Laboratory
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-400">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan-laser" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" />
                 <span>
-                  Suite 400, Bio-Quantum Science Park, Innovation Corridor,
-                  Boston, MA 02139
+                  {LAB_LOCATION.street}, {LAB_LOCATION.cityRegion}
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-emerald-bio" />
+                <Mail className="h-4 w-4 shrink-0 text-emerald-400" />
                 <a
-                  href="mailto:research@alphagenomic.org"
-                  className="hover:text-lab-white transition-colors"
+                  href={`mailto:${LAB_LOCATION.email}`}
+                  className="hover:text-white transition-colors"
                 >
-                  research@alphagenomic.org
+                  {LAB_LOCATION.email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-cyan-laser" />
-                <span className="font-mono text-xs">+1 (617) 555-0194</span>
+                <Phone className="h-4 w-4 shrink-0 text-teal-400" />
+                <span className="font-mono text-xs">{LAB_LOCATION.phone}</span>
               </li>
             </ul>
-            <p className="mt-4 rounded-lg border border-slate-800 bg-glass-dark/70 px-3 py-2 font-mono text-[11px] text-slate-400">
-              Wet-Lab Intake: Mon–Fri · 08:00–18:00 EST
+            <p className="mt-4 rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 font-mono text-[11px] text-slate-400">
+              {LAB_LOCATION.hoursWeekday}
             </p>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
           <p>
             © 2026 AlphaGenomic Research Institute &amp; Analytical
-            Laboratories. All rights reserved.
+            Laboratories ({LAB_LOCATION.domain}). All rights reserved.
           </p>
           <p className="font-mono text-[11px] text-slate-500">
-            ISO 9001:2015 // GLP-ALIGNED // BSL-2 CERTIFIED
+            ISLAMABAD, PAKISTAN // ISO 9001:2015 // GLP-ALIGNED
           </p>
         </div>
       </div>

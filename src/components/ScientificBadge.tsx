@@ -1,6 +1,6 @@
 import React from "react";
 
-type BadgeTone = "cyan" | "emerald" | "slate" | "light";
+type BadgeTone = "teal" | "emerald" | "slate" | "navy";
 
 interface ScientificBadgeProps {
   children: React.ReactNode;
@@ -10,22 +10,22 @@ interface ScientificBadgeProps {
 }
 
 const toneClasses: Record<BadgeTone, string> = {
-  cyan: "bg-cyan-laser/10 text-cyan-300 border-cyan-laser/30",
-  emerald: "bg-emerald-bio/10 text-emerald-300 border-emerald-bio/30",
-  slate: "bg-slate-800/80 text-slate-300 border-slate-700",
-  light: "bg-cyan-50 text-cyan-800 border-cyan-200",
+  teal: "bg-teal-50 text-teal-800 border-teal-200",
+  emerald: "bg-emerald-50 text-emerald-800 border-emerald-200",
+  slate: "bg-slate-100 text-slate-700 border-slate-200",
+  navy: "bg-white/10 text-teal-200 border-white/20",
 };
 
 const dotClasses: Record<BadgeTone, string> = {
-  cyan: "bg-cyan-laser",
-  emerald: "bg-emerald-bio",
-  slate: "bg-slate-400",
-  light: "bg-cyan-600",
+  teal: "bg-teal-600",
+  emerald: "bg-emerald-600",
+  slate: "bg-slate-500",
+  navy: "bg-teal-400",
 };
 
 export function ScientificBadge({
   children,
-  tone = "cyan",
+  tone = "teal",
   dot = false,
   className = "",
 }: ScientificBadgeProps) {
@@ -56,7 +56,7 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
-  theme = "dark",
+  theme = "light",
   align = "left",
 }: SectionHeadingProps) {
   const isDark = theme === "dark";
@@ -64,12 +64,12 @@ export function SectionHeading({
 
   return (
     <div className={`max-w-3xl ${alignment}`}>
-      <ScientificBadge tone={isDark ? "cyan" : "light"} dot>
+      <ScientificBadge tone={isDark ? "navy" : "teal"} dot>
         {eyebrow}
       </ScientificBadge>
       <h2
         className={`mt-4 text-3xl font-bold tracking-tight sm:text-4xl ${
-          isDark ? "text-lab-white" : "text-slate-900"
+          isDark ? "text-white" : "text-slate-900"
         }`}
       >
         {title}

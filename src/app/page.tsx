@@ -7,7 +7,7 @@ import {
   CheckCircle2,
   Dna,
   FileCheck2,
-  Microscope,
+  FlaskConical,
   Radar,
   ShieldCheck,
 } from "lucide-react";
@@ -32,64 +32,74 @@ const PILLAR_ICONS: Record<ResearchPillar["iconName"], React.ElementType> = {
 export default function HomePage() {
   return (
     <main>
-      {/* 1. HERO SECTION (Deep Obsidian Slate) */}
-      <section className="relative overflow-hidden bg-obsidian bio-grid-dark">
+      {/* 1. HERO SECTION WITH CHEMICAL INSTRUMENT PHOTO BACKGROUND */}
+      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
+        {/* Background Laboratory Photograph */}
         <div
-          className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[720px] -translate-x-1/2 rounded-full bg-cyan-laser/10 blur-[120px]"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/images/hero-chemistry-lab.jpg')" }}
           aria-hidden="true"
         />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        {/* Clean Frosted Daylight Overlay for Legibility */}
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/90 to-slate-50/78"
+          aria-hidden="true"
+        />
+
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            {/* Left Hero Content */}
+            {/* Left Hero Copy */}
             <div className="lg:col-span-6 space-y-6">
-              <ScientificBadge tone="cyan" dot>
-                ISO 9001 &amp; GLP-Aligned Research Institute
+              <ScientificBadge tone="teal" dot>
+                Analytical Chemistry, Oncology &amp; Cytometry Lab · Islamabad
               </ScientificBadge>
 
-              <h1 className="text-4xl font-extrabold tracking-tight text-lab-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
-                Bio-Quantum Precision for{" "}
-                <span className="bg-gradient-to-r from-cyan-laser via-cyan-300 to-emerald-bio bg-clip-text text-transparent">
-                  Oncology, Cytometry &amp; Nanomedicine
-                </span>
+              <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.12]">
+                Precision Wet-Lab Chemistry for{" "}
+                <span className="text-teal-700">Oncology</span>,{" "}
+                <span className="text-emerald-700">Nanotech</span> &amp;
+                Cytometry
               </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                AlphaGenomic bridges wet-lab chemical synthesis and translational
-                cancer biology—delivering 5-laser spectral flow cytometry,
-                targeted nanoparticle engineering, molecular assays, and
-                Q1-ready scientific manuscript editing.
+              <p className="max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">
+                AlphaGenomic is a specialized chemical and biological research
+                laboratory delivering calibrated flow cytometry, targeted
+                nanoparticle synthesis, cancer cell assays, molecular genetics,
+                and peer-reviewed scientific manuscript editing.
               </p>
 
               {/* Dual CTAs */}
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 rounded-xl bg-cyan-laser px-6 py-3.5 text-sm font-semibold text-obsidian shadow-[0_0_26px_rgba(6,182,212,0.35)] transition-all hover:bg-cyan-400"
+                  className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-teal-800"
                 >
                   Explore Research Services
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/contact?category=Manuscript+Editing"
-                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-bio/45 bg-emerald-bio/10 px-6 py-3.5 text-sm font-semibold text-emerald-300 transition-all hover:border-emerald-bio hover:bg-emerald-bio/20"
+                  href="/contact?category=Manuscript+Editing+Quote"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition-all hover:border-teal-600 hover:text-teal-800"
                 >
                   Submit Manuscript
-                  <FileCheck2 className="h-4 w-4" />
+                  <FileCheck2 className="h-4 w-4 text-emerald-700" />
                 </Link>
               </div>
 
               {/* Compliance Micro-Strip */}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-xs text-slate-400">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-xs text-slate-600">
                 {COMPLIANCE_STANDARDS.slice(0, 3).map((item) => (
                   <span key={item} className="inline-flex items-center gap-1.5">
-                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-bio" />
-                    <span className="font-mono text-[11px]">{item}</span>
+                    <ShieldCheck className="h-4 w-4 text-emerald-700" />
+                    <span className="font-mono text-[11px] font-medium">
+                      {item}
+                    </span>
                   </span>
                 ))}
               </div>
             </div>
 
-            {/* Right Hero Interactive Visual */}
+            {/* Right Interactive Instrument Readout Panel */}
             <div className="lg:col-span-6">
               <CytometryHeroVisual />
             </div>
@@ -98,22 +108,22 @@ export default function HomePage() {
       </section>
 
       {/* 2. KEY LAB METRICS STRIP */}
-      <section className="border-y border-cyan-laser/15 bg-obsidian-light py-14">
+      <section className="border-b border-slate-200 bg-slate-50 py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-emerald-bio">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-700">
                 Verified Laboratory Throughput
               </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-lab-white sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                 Quantitative Benchmarks Across Core Divisions
               </h2>
             </div>
             <Link
               href="/about"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-cyan-300 hover:text-cyan-200"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-700 hover:text-teal-900"
             >
-              Inspect Alpha Nanogen Instrumentation
+              Inspect Lab Instrumentation
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -121,34 +131,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. CORE PILLARS OVERVIEW (Clean Lab White High-Contrast Section) */}
-      <section className="bg-lab-white bio-grid-light py-20 text-slate-900">
+      {/* 3. CORE PILLARS OVERVIEW (Clean Lab White + Molecular Grid) */}
+      <section className="bg-white bio-grid-light py-20 text-slate-900">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             theme="light"
             eyebrow="Five Specialized Disciplines"
             title="Integrated Wet-Lab, Analytical & Editorial Pillars"
-            description="Every AlphaGenomic engagement pairs senior experimental scientists with calibrated multi-laser instrumentation and publication-grade analytical pipelines."
+            description="Every AlphaGenomic project pairs senior experimental chemists and biologists with calibrated instrumentation and publication-grade analytical pipelines."
           />
 
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {RESEARCH_PILLARS.map((pillar) => {
               const Icon = PILLAR_ICONS[pillar.iconName];
-              const isCyan = pillar.accent === "cyan";
+              const isTeal = pillar.accent === "teal";
 
               return (
                 <Link
                   key={pillar.id}
                   href={pillar.categoryLink}
-                  className="group relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-950/5"
+                  className="lab-card group flex flex-col justify-between rounded-2xl p-6"
                 >
                   <div>
                     <div className="flex items-center justify-between">
                       <span
                         className={`flex h-11 w-11 items-center justify-center rounded-xl border ${
-                          isCyan
-                            ? "border-cyan-200 bg-cyan-50 text-cyan-600"
-                            : "border-emerald-200 bg-emerald-50 text-emerald-600"
+                          isTeal
+                            ? "border-teal-200 bg-teal-50 text-teal-700"
+                            : "border-emerald-200 bg-emerald-50 text-emerald-700"
                         }`}
                       >
                         <Icon className="h-5 w-5" />
@@ -158,7 +168,7 @@ export default function HomePage() {
                       </span>
                     </div>
 
-                    <h3 className="mt-5 text-xl font-bold text-slate-900 group-hover:text-cyan-700 transition-colors">
+                    <h3 className="mt-5 text-xl font-bold text-slate-900 group-hover:text-teal-700 transition-colors">
                       {pillar.title}
                     </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
@@ -177,8 +187,8 @@ export default function HomePage() {
                         </span>
                       ))}
                     </div>
-                    <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-700">
-                      View {pillar.title} Assays
+                    <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700">
+                      View {pillar.title}
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </div>
                   </div>
@@ -187,27 +197,27 @@ export default function HomePage() {
             })}
 
             {/* Direct Custom Protocol Card */}
-            <div className="flex flex-col justify-between rounded-2xl border border-cyan-laser/30 bg-obsidian p-6 text-lab-white shadow-lg">
+            <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900 p-6 text-white shadow-lg">
               <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-laser/30 bg-cyan-laser/10 text-cyan-laser">
-                  <Microscope className="h-5 w-5" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-teal-500/40 bg-teal-500/15 text-teal-300">
+                  <FlaskConical className="h-5 w-5" />
                 </div>
                 <p className="mt-5 font-mono text-[11px] uppercase tracking-wider text-emerald-300">
                   Custom Multi-Disciplinary Study
                 </p>
                 <h3 className="mt-2 text-xl font-bold">
-                  Need a Combined Synthesis + Flow + Manuscript Pipeline?
+                  Need Synthesis, Flow Cytometry &amp; Manuscript Support?
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                  Design an integrated preclinical package linking nanocarrier
+                  Design an integrated preclinical workflow linking nanocarrier
                   formulation, cancer cytotoxicity, and Q1 journal preparation.
                 </p>
               </div>
               <Link
                 href="/contact"
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-laser px-4 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-400"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-500"
               >
-                Consult Principal Scientist
+                Send Lab Query
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -215,76 +225,81 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. FEATURED RESEARCH & CAPABILITIES HIGHLIGHT (Deep Obsidian Slate) */}
-      <section className="bg-obsidian bio-grid-dark py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* 4. FEATURED RESEARCH & INSTRUMENTATION SHOWCASE (Deep Clinical Slate with Instrument Photos) */}
+      <section className="relative overflow-hidden bg-slate-900 py-20 text-white">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-10"
+          style={{ backgroundImage: "url('/images/nanotech-spectroscopy.jpg')" }}
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             theme="dark"
-            eyebrow="Technical Specifications"
-            title="Featured Research & Analytical Capabilities"
-            description="Engineered for reproducibility across high-parameter single-cell cytometry, colloidal nanochemistry, and biostatistical publication audits."
+            eyebrow="Analytical Instrumentation"
+            title="Featured Laboratory & Analytical Capabilities"
+            description="Calibrated chemical spectroscopy, multi-laser flow cytometry, and biostatistical publication audits executed under strict GLP-aligned protocols."
           />
 
           <div className="mt-14 space-y-10">
             {FEATURED_CAPABILITIES.map((cap, index) => {
               const reversed = index % 2 === 1;
-              const isCyan = cap.accent === "cyan";
+              const isTeal = cap.accent === "teal";
 
               return (
                 <div
                   key={cap.id}
-                  className="glass-card grid items-center gap-8 rounded-2xl p-6 sm:p-8 lg:grid-cols-12"
+                  className="lab-card-navy grid items-center gap-8 rounded-2xl p-6 sm:p-8 lg:grid-cols-12"
                 >
                   <div
                     className={`lg:col-span-6 space-y-4 ${
                       reversed ? "lg:order-2" : ""
                     }`}
                   >
-                    <ScientificBadge tone={isCyan ? "cyan" : "emerald"} dot>
+                    <ScientificBadge tone="navy" dot>
                       {cap.tag}
                     </ScientificBadge>
-                    <h3 className="text-2xl font-bold tracking-tight text-lab-white sm:text-3xl">
+                    <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
                       {cap.title}
                     </h3>
                     <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
                       {cap.description}
                     </p>
-                    <div className="pt-2">
-                      <Link
-                        href="/services"
-                        className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-cyan-300 hover:text-cyan-200"
-                      >
-                        Inspect Full Methodology Specs
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
+                    <div className="grid gap-3 pt-2 sm:grid-cols-2">
+                      {cap.specs.map((spec) => (
+                        <div
+                          key={spec.label}
+                          className="rounded-xl border border-slate-700/80 bg-slate-950/60 p-3.5"
+                        >
+                          <div className="flex items-center gap-2">
+                            <CheckCircle2
+                              className={`h-4 w-4 ${
+                                isTeal ? "text-teal-400" : "text-emerald-400"
+                              }`}
+                            />
+                            <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                              {spec.label}
+                            </p>
+                          </div>
+                          <p className="mt-1.5 font-mono text-xs font-semibold text-white">
+                            {spec.value}
+                          </p>
+                        </div>
+                      ))}
                     </div>
                   </div>
 
+                  {/* Real Instrument Photograph */}
                   <div
-                    className={`lg:col-span-6 grid gap-3 sm:grid-cols-2 ${
-                      reversed ? "lg:order-1" : ""
-                    }`}
+                    className={`lg:col-span-6 ${reversed ? "lg:order-1" : ""}`}
                   >
-                    {cap.specs.map((spec) => (
-                      <div
-                        key={spec.label}
-                        className="rounded-xl border border-slate-800 bg-obsidian/80 p-4"
-                      >
-                        <div className="flex items-center gap-2">
-                          <CheckCircle2
-                            className={`h-4 w-4 ${
-                              isCyan ? "text-cyan-laser" : "text-emerald-bio"
-                            }`}
-                          />
-                          <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                            {spec.label}
-                          </p>
-                        </div>
-                        <p className="mt-2 font-mono text-sm font-semibold text-lab-white">
-                          {spec.value}
-                        </p>
-                      </div>
-                    ))}
+                    <div className="overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={cap.imageSrc}
+                        alt={cap.imageAlt}
+                        className="h-64 w-full object-cover sm:h-76"
+                      />
+                    </div>
                   </div>
                 </div>
               );
@@ -293,29 +308,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. FINAL CTA SECTION (Clean Lab White Contrast) */}
-      <section className="bg-lab-white py-16 text-slate-900">
+      {/* 5. FINAL CTA SECTION */}
+      <section className="bg-slate-50 py-16 text-slate-900 border-t border-slate-200">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm lg:flex-row lg:items-center lg:p-10">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700">
-                Ready for Wet-Lab Intake or Editorial Review
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-teal-700">
+                Sample Intake &amp; Direct Inquiries · info@alphagenomic.site
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                 Accelerate Your Next Discovery From Bench to Publication
               </h2>
               <p className="mt-2 text-sm text-slate-600 sm:text-base">
-                Request a custom flow cytometry panel quote, nanomaterial
-                characterization batch, or rapid peer-review manuscript audit.
+                Contact our Islamabad laboratory team for custom flow cytometry
+                panels, analytical chemistry testing, nanomaterial synthesis, or
+                manuscript editing.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-obsidian px-6 py-3.5 text-sm font-semibold text-lab-white transition-colors hover:bg-slate-800"
+                className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
               >
-                Request Lab Consultation
-                <ArrowRight className="h-4 w-4 text-cyan-laser" />
+                Send Lab Query
+                <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/services"

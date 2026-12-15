@@ -55,7 +55,7 @@ export function ServicesCatalog() {
   return (
     <div className="space-y-8">
       {/* Filter Controls Bar */}
-      <div className="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm space-y-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           {/* Category Filter Tabs */}
           <div
@@ -74,8 +74,8 @@ export function ServicesCatalog() {
                   onClick={() => setSelectedCategory(category)}
                   className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
                     active
-                      ? "bg-cyan-laser text-obsidian shadow-[0_0_18px_rgba(6,182,212,0.3)]"
-                      : "border border-slate-800 bg-obsidian/70 text-slate-300 hover:border-cyan-laser/40 hover:text-lab-white"
+                      ? "bg-teal-700 text-white shadow-sm"
+                      : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-600/40 hover:bg-white"
                   }`}
                 >
                   {category}
@@ -93,14 +93,14 @@ export function ServicesCatalog() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter assays, codes, methods..."
               aria-label="Filter laboratory services"
-              className="w-full rounded-xl border border-slate-700 bg-obsidian/90 py-2.5 pl-9 pr-4 text-sm text-lab-white placeholder:text-slate-500 focus:border-cyan-laser focus:outline-none"
+              className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-800/80 pt-3 font-mono text-xs text-slate-400">
+        <div className="flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-xs text-slate-500">
           <span>
-            SHOWING <strong className="text-cyan-300">{filteredServices.length}</strong>{" "}
+            SHOWING <strong className="text-teal-800">{filteredServices.length}</strong>{" "}
             OF {LAB_SERVICES.length} VALIDATED PROTOCOLS
           </span>
           {selectedCategory !== "All" && (
@@ -110,7 +110,7 @@ export function ServicesCatalog() {
                 setSelectedCategory("All");
                 setQuery("");
               }}
-              className="text-emerald-300 hover:underline"
+              className="font-semibold text-teal-700 hover:underline"
             >
               Reset Filter
             </button>
@@ -120,11 +120,13 @@ export function ServicesCatalog() {
 
       {/* Services Grid */}
       {filteredServices.length === 0 ? (
-        <div className="glass-card rounded-2xl p-12 text-center">
-          <p className="font-mono text-sm text-cyan-300">NO MATCHING ASSAYS</p>
-          <p className="mt-2 text-sm text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center shadow-sm">
+          <p className="font-mono text-sm font-semibold text-teal-700">
+            NO MATCHING ASSAYS
+          </p>
+          <p className="mt-2 text-sm text-slate-600">
             Try clearing your search term or switching back to &ldquo;All&rdquo;
-            categories, or contact our team for a custom protocol.
+            categories, or contact info@alphagenomic.site for a custom protocol.
           </p>
         </div>
       ) : (
@@ -135,58 +137,58 @@ export function ServicesCatalog() {
             return (
               <article
                 key={service.id}
-                className="glass-card glass-card-hover flex flex-col justify-between rounded-2xl p-6 sm:p-7"
+                className="lab-card flex flex-col justify-between rounded-2xl p-6 sm:p-7"
               >
                 <div>
                   {/* Card Top Meta */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-medium ${
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold ${
                         isCyan
-                          ? "border-cyan-laser/35 bg-cyan-laser/10 text-cyan-300"
-                          : "border-emerald-bio/35 bg-emerald-bio/10 text-emerald-300"
+                          ? "border-teal-200 bg-teal-50 text-teal-800"
+                          : "border-emerald-200 bg-emerald-50 text-emerald-800"
                       }`}
                     >
                       <FlaskConical className="h-3 w-3" />
                       {service.code}
                     </span>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                       {service.subdomain}
                     </span>
                   </div>
 
                   {/* Title & Summary */}
-                  <h2 className="mt-4 text-xl font-bold tracking-tight text-lab-white">
+                  <h2 className="mt-4 text-xl font-bold tracking-tight text-slate-900">
                     {service.title}
                   </h2>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                     {service.summary}
                   </p>
 
                   {/* Methodology Callout */}
-                  <div className="mt-4 rounded-xl border border-slate-800 bg-obsidian/80 p-4">
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-cyan-400">
+                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-teal-800">
                       Technical Methodology
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
                       {service.methodology}
                     </p>
                   </div>
 
                   {/* Deliverables */}
                   <div className="mt-5">
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-slate-400">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500">
                       Key Deliverables
                     </p>
                     <ul className="mt-2.5 space-y-2">
                       {service.deliverables.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2 text-xs text-slate-200 sm:text-sm"
+                          className="flex items-start gap-2 text-xs text-slate-700 sm:text-sm"
                         >
                           <CheckCircle2
                             className={`mt-0.5 h-4 w-4 shrink-0 ${
-                              isCyan ? "text-cyan-laser" : "text-emerald-bio"
+                              isCyan ? "text-teal-600" : "text-emerald-600"
                             }`}
                           />
                           <span>{item}</span>
@@ -197,12 +199,12 @@ export function ServicesCatalog() {
                 </div>
 
                 {/* Footer Specs & Quote CTA */}
-                <div className="mt-6 border-t border-slate-800/90 pt-4 space-y-4">
+                <div className="mt-6 border-t border-slate-100 pt-4 space-y-4">
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="flex items-center gap-2 text-xs text-slate-300">
-                      <Clock className="h-4 w-4 text-cyan-laser shrink-0" />
+                    <div className="flex items-center gap-2 text-xs text-slate-700">
+                      <Clock className="h-4 w-4 text-teal-700 shrink-0" />
                       <div>
-                        <span className="block font-mono text-[10px] uppercase text-slate-500">
+                        <span className="block font-mono text-[10px] uppercase text-slate-400">
                           Turnaround
                         </span>
                         <span className="font-mono font-medium">
@@ -210,13 +212,13 @@ export function ServicesCatalog() {
                         </span>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-slate-300">
-                      <TestTube2 className="h-4 w-4 text-emerald-bio shrink-0" />
+                    <div className="flex items-center gap-2 text-xs text-slate-700">
+                      <TestTube2 className="h-4 w-4 text-emerald-700 shrink-0" />
                       <div>
-                        <span className="block font-mono text-[10px] uppercase text-slate-500">
+                        <span className="block font-mono text-[10px] uppercase text-slate-400">
                           Input Requirement
                         </span>
-                        <span className="text-xs text-slate-300">
+                        <span className="text-xs text-slate-700">
                           {service.sampleRequirement}
                         </span>
                       </div>
@@ -227,8 +229,8 @@ export function ServicesCatalog() {
                     href={`/contact?category=${encodeURIComponent(service.category)}&service=${encodeURIComponent(service.code)}`}
                     className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all ${
                       isCyan
-                        ? "border border-cyan-laser/40 bg-cyan-laser/10 text-cyan-200 hover:bg-cyan-laser hover:text-obsidian"
-                        : "border border-emerald-bio/40 bg-emerald-bio/10 text-emerald-200 hover:bg-emerald-bio hover:text-obsidian"
+                        ? "border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-700 hover:text-white"
+                        : "border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-700 hover:text-white"
                     }`}
                   >
                     Request Protocol Quote ({service.code})

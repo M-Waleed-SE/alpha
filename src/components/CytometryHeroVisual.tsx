@@ -3,78 +3,71 @@
 import React, { useState } from "react";
 import { Activity, Atom, Radar } from "lucide-react";
 
-type VisualMode = "cytometry" | "oncology" | "nanotech";
+type VisualMode = "chemistry" | "cytometry" | "oncology";
 
 interface ModeConfig {
   id: VisualMode;
   label: string;
   code: string;
-  wavelength: string;
+  instrument: string;
   metricLabel: string;
   metricValue: string;
   secondaryLabel: string;
   secondaryValue: string;
-  accentColor: string;
   statusText: string;
 }
 
 const MODES: Record<VisualMode, ModeConfig> = {
-  cytometry: {
-    id: "cytometry",
-    label: "488 nm Cytometry",
-    code: "FCM-SPECTRAL-48",
-    wavelength: "488 nm / 640 nm Dual Laser",
-    metricLabel: "Acquisition Rate",
-    metricValue: "68,400 ev/s",
-    secondaryLabel: "CD8+ TIL Purity",
-    secondaryValue: "98.7%",
-    accentColor: "#06B6D4",
-    statusText: "GATING ACTIVE · ZERO SPILLOVER",
-  },
-  oncology: {
-    id: "oncology",
-    label: "Apoptosis Assay",
-    code: "ONC-ANNEXIN-V",
-    wavelength: "FITC 519 nm / PI 617 nm",
-    metricLabel: "IC50 Potency",
-    metricValue: "0.42 µM",
-    secondaryLabel: "Early Apoptotic Gate",
-    secondaryValue: "64.2%",
-    accentColor: "#10B981",
-    statusText: "3D SPHEROID VIABILITY LOCKED",
-  },
-  nanotech: {
-    id: "nanotech",
-    label: "Nanocarrier Lattice",
-    code: "NAN-DLS-173",
-    wavelength: "633 nm Backscatter DLS",
+  chemistry: {
+    id: "chemistry",
+    label: "HPLC & DLS",
+    code: "CHM-HPLC-407",
+    instrument: "RP-HPLC-DAD · 633 nm DLS",
     metricLabel: "Hydrodynamic Size",
     metricValue: "84.6 nm",
     secondaryLabel: "Polydispersity (PDI)",
     secondaryValue: "0.089",
-    accentColor: "#10B981",
-    statusText: "COLLOIDAL STABILITY · -31.4 mV",
+    statusText: "CALIBRATED · ISO/GLP",
+  },
+  cytometry: {
+    id: "cytometry",
+    label: "Flow Cytometry",
+    code: "FCM-SPECTRAL-18",
+    instrument: "488 nm / 640 nm Multi-Laser",
+    metricLabel: "Acquisition Rate",
+    metricValue: "68,400 ev/s",
+    secondaryLabel: "CD8+ Sort Purity",
+    secondaryValue: "98.7%",
+    statusText: "COMPENSATION VERIFIED",
+  },
+  oncology: {
+    id: "oncology",
+    label: "Oncology IC50",
+    code: "ONC-ANNEXIN-101",
+    instrument: "Luminescence + Annexin V/PI",
+    metricLabel: "IC50 Potency",
+    metricValue: "0.42 µM",
+    secondaryLabel: "Apoptotic Gate",
+    secondaryValue: "64.2%",
+    statusText: "TRIPLICATE QC PASSED",
   },
 };
 
 export function CytometryHeroVisual() {
-  const [mode, setMode] = useState<VisualMode>("cytometry");
+  const [mode, setMode] = useState<VisualMode>("chemistry");
   const current = MODES[mode];
 
   return (
-    <div className="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-6 shadow-[0_24px_64px_-20px_rgba(6,182,212,0.28)]">
-      {/* Top Instrument Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-laser/15 pb-4">
+    <div className="rounded-2xl border border-slate-200 bg-white/95 p-5 sm:p-6 shadow-xl shadow-slate-900/10 backdrop-blur-md">
+      {/* Top Instrument Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div className="flex items-center gap-2.5">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-laser opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-laser" />
-          </span>
-          <span className="font-mono text-xs font-semibold tracking-wider text-cyan-300">
+          <span className="h-2.5 w-2.5 rounded-full bg-teal-600" />
+          <span className="font-mono text-xs font-semibold tracking-wider text-slate-800">
             {current.code}
           </span>
         </div>
-        <span className="rounded-md border border-emerald-bio/30 bg-emerald-bio/10 px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-emerald-300">
+        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-wider text-emerald-800">
           {current.statusText}
         </span>
       </div>
@@ -83,276 +76,216 @@ export function CytometryHeroVisual() {
       <div className="mt-4 grid grid-cols-3 gap-2">
         <button
           type="button"
-          onClick={() => setMode("cytometry")}
-          className={`flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-medium transition-all ${
-            mode === "cytometry"
-              ? "border-cyan-laser/60 bg-cyan-laser/15 text-cyan-200"
-              : "border-slate-800 bg-obsidian/60 text-slate-400 hover:border-slate-700 hover:text-slate-200"
+          onClick={() => setMode("chemistry")}
+          className={`flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-semibold transition-all ${
+            mode === "chemistry"
+              ? "border-teal-600 bg-teal-50 text-teal-800"
+              : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-white hover:text-slate-900"
           }`}
         >
-          <Radar className="h-3.5 w-3.5 text-cyan-laser" />
+          <Atom className="h-3.5 w-3.5 text-teal-700" />
+          <span className="truncate">Chemistry</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode("cytometry")}
+          className={`flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-semibold transition-all ${
+            mode === "cytometry"
+              ? "border-teal-600 bg-teal-50 text-teal-800"
+              : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-white hover:text-slate-900"
+          }`}
+        >
+          <Radar className="h-3.5 w-3.5 text-sky-700" />
           <span className="truncate">Cytometry</span>
         </button>
         <button
           type="button"
           onClick={() => setMode("oncology")}
-          className={`flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-medium transition-all ${
+          className={`flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-semibold transition-all ${
             mode === "oncology"
-              ? "border-emerald-bio/60 bg-emerald-bio/15 text-emerald-200"
-              : "border-slate-800 bg-obsidian/60 text-slate-400 hover:border-slate-700 hover:text-slate-200"
+              ? "border-emerald-600 bg-emerald-50 text-emerald-800"
+              : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-white hover:text-slate-900"
           }`}
         >
-          <Activity className="h-3.5 w-3.5 text-emerald-bio" />
+          <Activity className="h-3.5 w-3.5 text-emerald-700" />
           <span className="truncate">Oncology</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setMode("nanotech")}
-          className={`flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-medium transition-all ${
-            mode === "nanotech"
-              ? "border-emerald-bio/60 bg-emerald-bio/15 text-emerald-200"
-              : "border-slate-800 bg-obsidian/60 text-slate-400 hover:border-slate-700 hover:text-slate-200"
-          }`}
-        >
-          <Atom className="h-3.5 w-3.5 text-cyan-laser" />
-          <span className="truncate">Nanotech</span>
         </button>
       </div>
 
-      {/* Interactive Animated SVG Viewport */}
-      <div className="relative mt-4 overflow-hidden rounded-xl border border-slate-800/90 bg-obsidian/90 p-3">
+      {/* Clean Scientific Chart Viewport */}
+      <div className="relative mt-4 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-3">
         <svg
-          viewBox="0 0 420 260"
+          viewBox="0 0 420 245"
           className="h-auto w-full"
           role="img"
-          aria-label={`Interactive ${current.label} telemetry visualization`}
+          aria-label={`Analytical readout chart for ${current.label}`}
         >
-          <defs>
-            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor={current.accentColor} stopOpacity="0.35" />
-              <stop offset="100%" stopColor={current.accentColor} stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id="beamLine" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.1" />
-              <stop offset="50%" stopColor="#06B6D4" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#10B981" stopOpacity="0.1" />
-            </linearGradient>
-          </defs>
-
-          {/* Scientific Axis Grid */}
-          <g stroke="#1E293B" strokeWidth="1">
-            <line x1="36" y1="20" x2="36" y2="230" />
-            <line x1="36" y1="230" x2="396" y2="230" />
-            <line x1="36" y1="160" x2="396" y2="160" strokeDasharray="3 4" />
-            <line x1="36" y1="90" x2="396" y2="90" strokeDasharray="3 4" />
-            <line x1="156" y1="20" x2="156" y2="230" strokeDasharray="3 4" />
-            <line x1="276" y1="20" x2="276" y2="230" strokeDasharray="3 4" />
+          {/* Graph Axes & Calibration Grid */}
+          <g stroke="#CBD5E1" strokeWidth="1">
+            <line x1="40" y1="20" x2="40" y2="215" stroke="#94A3B8" />
+            <line x1="40" y1="215" x2="398" y2="215" stroke="#94A3B8" />
+            <line x1="40" y1="150" x2="398" y2="150" strokeDasharray="3 4" />
+            <line x1="40" y1="85" x2="398" y2="85" strokeDasharray="3 4" />
+            <line x1="160" y1="20" x2="160" y2="215" strokeDasharray="3 4" />
+            <line x1="280" y1="20" x2="280" y2="215" strokeDasharray="3 4" />
           </g>
 
-          {/* Axis Labels */}
-          <text x="190" y="249" fill="#64748B" fontSize="10" fontFamily="monospace">
-            {mode === "nanotech"
-              ? "HYDRODYNAMIC DIAMETER (nm)"
-              : mode === "oncology"
-                ? "ANNEXIN V-FITC (LOG)"
-                : "FSC-A // FORWARD SCATTER"}
+          <text x="165" y="236" fill="#475569" fontSize="10" fontFamily="monospace">
+            {mode === "chemistry"
+              ? "RETENTION TIME (MIN) / DLS"
+              : mode === "cytometry"
+                ? "FSC-A // FORWARD SCATTER"
+                : "LOG COMPOUND CONC. (µM)"}
           </text>
           <text
             x="16"
-            y="140"
-            fill="#64748B"
+            y="148"
+            fill="#475569"
             fontSize="10"
             fontFamily="monospace"
-            transform="rotate(-90 16 140)"
+            transform="rotate(-90 16 148)"
           >
-            {mode === "nanotech"
-              ? "INTENSITY (%)"
-              : mode === "oncology"
-                ? "PI VIABILITY"
-                : "CD8-PE-CY7"}
+            {mode === "chemistry"
+              ? "ABSORBANCE (mAU)"
+              : mode === "cytometry"
+                ? "CD8-PE-CY7"
+                : "CELL VIABILITY (%)"}
           </text>
 
-          {/* Glow Core */}
-          <circle cx="220" cy="124" r="95" fill="url(#coreGlow)" className="animate-orbit-pulse" />
+          {mode === "chemistry" && (
+            <g>
+              {/* HPLC Chromatogram Peaks + Molecular Hexagon */}
+              <path
+                d="M 42 206 L 105 206 Q 124 206, 134 156 Q 144 206, 162 206 L 210 206 Q 232 206, 246 58 Q 260 206, 282 206 L 325 206 Q 342 206, 352 174 Q 362 206, 394 206"
+                fill="none"
+                stroke="#0F766E"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 210 206 Q 232 206, 246 58 Q 260 206, 282 206 Z"
+                fill="#0D9488"
+                fillOpacity="0.12"
+              />
+              <line
+                x1="246"
+                y1="40"
+                x2="246"
+                y2="215"
+                stroke="#0284C7"
+                strokeDasharray="3 3"
+              />
+              <circle cx="246" cy="58" r="4.5" fill="#0284C7" />
+              <text x="256" y="56" fill="#0F172A" fontSize="10" fontFamily="monospace" fontWeight="600">
+                API Peak: 99.1% Purity
+              </text>
+              <text x="54" y="42" fill="#0F766E" fontSize="10" fontFamily="monospace">
+                Z-AVG: 84.6 nm · PDI: 0.089
+              </text>
+            </g>
+          )}
 
-          {/* Mode-Specific Interactive Vector Geometry */}
           {mode === "cytometry" && (
             <g>
-              {/* Laser interrogation beam */}
-              <g className="animate-laser-scan">
-                <line
-                  x1="36"
-                  y1="126"
-                  x2="396"
-                  y2="126"
-                  stroke="url(#beamLine)"
-                  strokeWidth="2.5"
-                />
-                <circle cx="235" cy="126" r="5" fill="#E0F2FE" />
-              </g>
-
-              {/* Gated Cell Subpopulations */}
               <ellipse
-                cx="148"
-                cy="176"
-                rx="48"
-                ry="28"
-                fill="#06B6D4"
+                cx="152"
+                cy="168"
+                rx="46"
+                ry="26"
+                fill="#0284C7"
                 fillOpacity="0.1"
-                stroke="#06B6D4"
-                strokeOpacity="0.5"
+                stroke="#0284C7"
+                strokeOpacity="0.65"
                 strokeDasharray="4 3"
               />
               <ellipse
-                cx="288"
-                cy="86"
+                cx="290"
+                cy="82"
                 rx="54"
-                ry="34"
-                fill="#10B981"
+                ry="32"
+                fill="#059669"
                 fillOpacity="0.12"
-                stroke="#10B981"
-                strokeOpacity="0.65"
-                strokeWidth="1.5"
+                stroke="#059669"
+                strokeWidth="1.6"
               />
-              <text x="255" y="45" fill="#6EE7B7" fontSize="10" fontFamily="monospace">
-                Q2: CD8+ TIL (98.7%)
+              <text x="242" y="42" fill="#065F46" fontSize="10" fontFamily="monospace" fontWeight="600">
+                CD8+ TIL Gate (98.7%)
               </text>
-
-              {/* Scatter Events */}
               {[
-                [122, 182], [136, 171], [149, 184], [160, 168], [174, 178],
-                [130, 190], [154, 162], [166, 189], [142, 175],
+                [128, 174], [141, 162], [154, 176], [164, 159], [176, 170],
+                [135, 180], [158, 155], [169, 178], [146, 168],
               ].map(([cx, cy], idx) => (
-                <circle
-                  key={`c1-${idx}`}
-                  cx={cx}
-                  cy={cy}
-                  r="2.7"
-                  fill="#06B6D4"
-                  fillOpacity="0.8"
-                />
+                <circle key={`c1-${idx}`} cx={cx} cy={cy} r="2.8" fill="#0284C7" />
               ))}
               {[
-                [264, 92], [278, 82], [292, 95], [306, 76], [318, 88],
-                [272, 74], [285, 102], [298, 84], [311, 96], [284, 68],
+                [266, 86], [280, 76], [294, 89], [308, 70], [320, 82],
+                [274, 68], [288, 96], [300, 78], [312, 90], [286, 62],
               ].map(([cx, cy], idx) => (
-                <circle
-                  key={`c2-${idx}`}
-                  cx={cx}
-                  cy={cy}
-                  r="3"
-                  fill="#10B981"
-                  className="animate-float-cell"
-                />
+                <circle key={`c2-${idx}`} cx={cx} cy={cy} r="3" fill="#059669" />
               ))}
             </g>
           )}
 
           {mode === "oncology" && (
             <g>
-              {/* Dose-Response IC50 Sigmoidal Curve */}
               <path
-                d="M 54 64 C 130 64, 175 68, 215 128 C 252 184, 295 204, 376 206"
+                d="M 56 56 C 132 56, 176 62, 218 122 C 254 176, 298 196, 378 198"
                 fill="none"
-                stroke="#10B981"
+                stroke="#059669"
                 strokeWidth="3"
                 strokeLinecap="round"
               />
               <path
-                d="M 54 78 C 140 82, 198 92, 238 144 C 275 190, 318 205, 376 208"
+                d="M 56 72 C 142 76, 198 86, 240 138 C 277 182, 320 197, 378 200"
                 fill="none"
-                stroke="#06B6D4"
+                stroke="#0284C7"
                 strokeWidth="2"
                 strokeDasharray="5 4"
               />
               <line
-                x1="215"
-                y1="38"
-                x2="215"
-                y2="230"
-                stroke="#06B6D4"
-                strokeOpacity="0.5"
+                x1="218"
+                y1="36"
+                x2="218"
+                y2="215"
+                stroke="#0F766E"
                 strokeDasharray="3 3"
               />
-              <circle cx="215" cy="128" r="6" fill="#06B6D4" />
-              <circle cx="215" cy="128" r="11" stroke="#06B6D4" strokeOpacity="0.35" fill="none" />
-              <text x="226" y="120" fill="#67E8F9" fontSize="10" fontFamily="monospace">
+              <circle cx="218" cy="122" r="5.5" fill="#0F766E" />
+              <text x="228" y="116" fill="#0F172A" fontSize="10" fontFamily="monospace" fontWeight="600">
                 IC50 = 0.42 µM
               </text>
-              <text x="64" y="52" fill="#6EE7B7" fontSize="10" fontFamily="monospace">
-                NP-DRUG CONJUGATE VS. FREE API
-              </text>
-            </g>
-          )}
-
-          {mode === "nanotech" && (
-            <g>
-              {/* Hexagonal Benzene / Nanoparticle Lattice + Laser */}
-              <g transform="translate(215, 125)">
-                <polygon
-                  points="0,-64 55,-32 55,32 0,64 -55,32 -55,-32"
-                  fill="#111827"
-                  fillOpacity="0.8"
-                  stroke="#06B6D4"
-                  strokeWidth="2.2"
-                />
-                <polygon
-                  points="0,-42 36,-21 36,21 0,42 -36,21 -36,-21"
-                  fill="none"
-                  stroke="#10B981"
-                  strokeWidth="1.6"
-                  strokeDasharray="5 3"
-                />
-                <circle cx="0" cy="0" r="14" fill="#10B981" fillOpacity="0.25" stroke="#10B981" />
-                <circle cx="0" cy="-64" r="4" fill="#06B6D4" />
-                <circle cx="55" cy="-32" r="4" fill="#10B981" />
-                <circle cx="55" cy="32" r="4" fill="#06B6D4" />
-                <circle cx="0" cy="64" r="4" fill="#10B981" />
-                <circle cx="-55" cy="32" r="4" fill="#06B6D4" />
-                <circle cx="-55" cy="-32" r="4" fill="#10B981" />
-              </g>
-              <g className="animate-laser-scan">
-                <line
-                  x1="60"
-                  y1="175"
-                  x2="370"
-                  y2="75"
-                  stroke="url(#beamLine)"
-                  strokeWidth="3"
-                />
-              </g>
-              <text x="58" y="42" fill="#67E8F9" fontSize="10" fontFamily="monospace">
-                Z-AVG: 84.6 nm · PDI: 0.089
+              <text x="64" y="42" fill="#065F46" fontSize="10" fontFamily="monospace">
+                NANOCARRIER VS. FREE COMPOUND
               </text>
             </g>
           )}
         </svg>
       </div>
 
-      {/* Bottom Live Telemetry Readouts */}
+      {/* Readout Summary */}
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <div className="rounded-lg border border-slate-800 bg-obsidian/70 p-3">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
             {current.metricLabel}
           </p>
-          <p className="mt-1 font-mono text-base font-bold text-cyan-300">
+          <p className="mt-1 font-mono text-base font-bold text-teal-800">
             {current.metricValue}
           </p>
         </div>
-        <div className="rounded-lg border border-slate-800 bg-obsidian/70 p-3">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
             {current.secondaryLabel}
           </p>
-          <p className="mt-1 font-mono text-base font-bold text-emerald-300">
+          <p className="mt-1 font-mono text-base font-bold text-emerald-700">
             {current.secondaryValue}
           </p>
         </div>
-        <div className="col-span-2 sm:col-span-1 rounded-lg border border-slate-800 bg-obsidian/70 p-3">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-            Optics / Channel
+        <div className="col-span-2 sm:col-span-1 rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+            Analytical Method
           </p>
-          <p className="mt-1 font-mono text-xs font-medium text-slate-200 truncate">
-            {current.wavelength}
+          <p className="mt-1 font-mono text-xs font-medium text-slate-700 truncate">
+            {current.instrument}
           </p>
         </div>
       </div>

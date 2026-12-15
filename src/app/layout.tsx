@@ -18,11 +18,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "AlphaGenomic | Bio-Quantum Oncology, Flow Cytometry & Nanotech Lab",
+    default: "AlphaGenomic | Oncology, Flow Cytometry, Nanotech & Analytical Chemistry Lab",
     template: "%s | AlphaGenomic",
   },
   description:
-    "AlphaGenomic is a specialized scientific institute and corporate laboratory advancing cancer research, multi-laser flow cytometry, molecular biology, nanotechnology, analytical chemistry, and biological manuscript editing.",
+    "AlphaGenomic is a specialized chemistry and biomedical research laboratory in Islamabad advancing cancer research, flow cytometry, molecular biology, nanotechnology, analytical chemistry, and biological manuscript editing.",
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },
@@ -38,7 +38,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-obsidian text-lab-white selection:bg-cyan-laser/30 selection:text-cyan-200">
+      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 selection:bg-teal-100 selection:text-teal-900">
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />

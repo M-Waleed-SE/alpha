@@ -21,7 +21,7 @@ export function Navbar() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-cyan-laser/20 bg-obsidian/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/92 backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
@@ -33,11 +33,11 @@ export function Navbar() {
             className="transition-transform duration-300 group-hover:scale-105"
           />
           <div className="flex flex-col">
-            <span className="text-lg font-bold tracking-tight text-lab-white leading-none">
-              Alpha<span className="text-cyan-laser">Genomic</span>
+            <span className="text-lg font-bold tracking-tight text-slate-900 leading-none">
+              Alpha<span className="text-teal-700">Genomic</span>
             </span>
-            <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
-              Bio-Quantum Lab
+            <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+              Chemistry &amp; Research Lab
             </span>
           </div>
         </Link>
@@ -45,7 +45,7 @@ export function Navbar() {
         {/* Desktop Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-1 rounded-full border border-slate-800/90 bg-glass-dark/70 p-1"
+          className="hidden md:flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 p-1"
         >
           {NAV_LINKS.map((link) => {
             const active = isActive(link.href);
@@ -55,8 +55,8 @@ export function Navbar() {
                 href={link.href}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
                   active
-                    ? "bg-cyan-laser/15 text-cyan-300 shadow-[inset_0_0_0_1px_rgba(6,182,212,0.35)]"
-                    : "text-slate-300 hover:text-lab-white hover:bg-white/5"
+                    ? "bg-white text-teal-800 shadow-sm ring-1 ring-slate-200"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
                 }`}
               >
                 {link.label}
@@ -69,7 +69,7 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-lg bg-cyan-laser px-4 py-2 text-sm font-semibold text-obsidian shadow-[0_0_20px_rgba(6,182,212,0.28)] transition-all hover:bg-cyan-400 hover:shadow-[0_0_26px_rgba(6,182,212,0.45)]"
+            className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-teal-800"
           >
             Request Lab Consultation
             <ArrowUpRight className="h-4 w-4" />
@@ -82,7 +82,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
-          className="inline-flex md:hidden items-center justify-center rounded-lg border border-cyan-laser/25 bg-glass-dark p-2 text-slate-200 hover:border-cyan-laser/50 hover:text-cyan-laser"
+          className="inline-flex md:hidden items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-700 hover:border-teal-600 hover:text-teal-700"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -90,7 +90,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-cyan-laser/20 bg-obsidian/95 px-4 pb-6 pt-4 backdrop-blur-xl">
+        <div className="md:hidden border-t border-slate-200 bg-white px-4 pb-6 pt-4">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);
@@ -101,8 +101,8 @@ export function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${
                     active
-                      ? "bg-cyan-laser/15 text-cyan-300 border border-cyan-laser/30"
-                      : "text-slate-300 hover:bg-glass-dark hover:text-lab-white"
+                      ? "bg-teal-50 text-teal-800 border border-teal-200"
+                      : "text-slate-700 hover:bg-slate-50"
                   }`}
                 >
                   {link.label}
@@ -112,7 +112,7 @@ export function Navbar() {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-laser px-4 py-3 text-sm font-semibold text-obsidian"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 py-3 text-sm font-semibold text-white"
             >
               Request Lab Consultation
               <ArrowUpRight className="h-4 w-4" />
